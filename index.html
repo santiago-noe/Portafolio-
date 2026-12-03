@@ -11,320 +11,436 @@
 
 <body>
     <div class="portfolio-container">
-        <header class="portfolio-header">
-            <div class="container">
-                <a href="/" class="logo">
-                    <span class="logo-cyan">Noe</span>
-                    <span>Portfolio</span>
-                </a>
-                <nav class="desktop-nav">
-                    <a href="#about">Sobre Mí</a>
-                    <a href="#skills">Habilidades</a>
-                    <a href="#projects">Proyectos</a>
-                    <a href="#education">Educación</a>
-                    <a href="#contact">Contacto</a>
+            <header class="portfolio-header" id="home">
+                <div class="container">
+                        <a href="#home" class="logo profile_name">
+                            <span class="logo-cyan">Noe</span>
+                            <span>Yupanqui</span>
+                        </a>
+                            <nav class="desktop-nav topdiv">
+                                <a class="topmenu" href="#about-me">Sobre Mí</a>
+                                <a class="topmenu" href="#skills">Habilidades</a>
+                                <a class="topmenu" href="#projects">Proyectos</a>
+                                <a class="topmenu" href="#recommendations">Recomendaciones</a>
+                                <a class="topmenu" href="#education">Educación</a>
+                                <a class="topmenu" href="#contact">Contacto</a>
+                            </nav>
+                            <button class="download-cv" onclick="descargarCV()">Descargar CV</button>
+                                <button class="mobile-menu-button" aria-label="Abrir menú de navegación">
+                                    <i data-lucide="menu"></i>
+                                </button>
+                </div>
+                <nav class="mobile-nav">
+                    <a class="topmenu" href="#about-me">Sobre Mí</a>
+                    <a class="topmenu" href="#skills">Habilidades</a>
+                    <a class="topmenu" href="#projects">Proyectos</a>
+                    <a class="topmenu" href="#recommendations">Recomendaciones</a>
+                    <a class="topmenu" href="#education">Educación</a>
+                    <a class="topmenu" href="#contact">Contacto</a>
+                    <a href="CV.pdf" download="Mi_CV.pdf">Descargar CV</a>
                 </nav>
-                <button class="download-cv" onclick="descargarCV()">Descargar CV</button>
-                <button class="mobile-menu-button">
-                    <i data-lucide="menu"></i>
-                </button>
-            </div>
-            <nav class="mobile-nav">
-                <a href="#about">Sobre Mí</a>
-                <a href="#skills">Habilidades</a>
-                <a href="#projects">Proyectos</a>
-                <a href="#education">Educación</a>
-                <a href="#contact">Contacto</a>
-                <a href="CV.pdf" download="Mi_CV.pdf">Descargar CV</a>
-            </nav>
-        </header>
+            </header>
 
-        <main>
-            <section class="hero-section">
-                <div class="container">
-                    <div class="hero-content">
-                        <div class="hero-text">
-                            <h1>Hola, soy <span class="text-cyan">Noe</span></h1>
-                            <p class="text-muted">Estudiante de Ingeniería de Sistemas en la Universidad Nacional
-                                San Cristóbal de Huamanga, perteneciente al tercio superior.</p>
-                        </div>
-                        <div class="hero-image">
-                            <div class="image-wrapper">
-                                <img src="img/img-1-1.png" alt="Noe">
+            <main>
+                <section class="hero-section">
+                    <div class="container">
+                        <div class="hero-content">
+                            <div class="hero-text">
+                                <h1>Hola, soy <span class="text-cyan">Noe Yupanqui</span></h1>
+                                <p class="text-muted">Estudiante de Ingeniería de Sistemas en la Universidad Nacional
+                                    San Cristóbal de Huamanga, perteneciente al tercio superior.</p>
                             </div>
-                        </div>
-                        <div class="hero-buttons">
-                            <button class="btn-primary" onclick="window.location.href='https://wa.me/945984518'">
-                                Contactar <i data-lucide="arrow-right"></i>
-                            </button>
-                            <button class="btn-outline" onclick="window.location.href='#projects'">Ver
-                                Proyectos</button>
-                        </div>
-                    </div>
-
-                </div>
-            </section>
-
-            <section id="about" class="about-section">
-                <div class="container">
-                    <div class="section-header">
-                        <span class="section-badge">Sobre Mí</span>
-                        <h2>Conóceme <span class="text-cyan">mejor</span></h2>
-                        <p class="text-muted">Soy un estudiante apasionado de Ingeniería de Sistemas, con un fuerte
-                            interés en el desarrollo web, bases de datos y sistemas de información. Disfruto resolviendo
-                            problemas complejos y creando soluciones tecnológicas que generen un impacto positivo.
-                            Actualmente pertenezco al tercio superior de mi carrera y cuento con un nivel intermedio de
-                            inglés (B1), lo que me permite acceder a documentación técnica y recursos globales.</p>
-                    </div>
-                    <div class="about-content">
-                        <div class="about-text">
-                            <ul class="about-list">
-                                <li>
-                                    <h3 class="text-cyan">Desarrollo Web</h3>
-                                    <p class="text-muted">Experiencia en desarrollo frontend y backend, creando
-                                        aplicaciones web modernas y responsivas.</p>
-                                </li>
-                                <li>
-                                    <h3 class="text-cyan">Bases de Datos</h3>
-                                    <p class="text-muted">Conocimiento en diseño, implementación y optimización de bases
-                                        de datos relacionales.</p>
-                                </li>
-                                <li>
-                                    <h3 class="text-cyan">Análisis de Sistemas</h3>
-                                    <p class="text-muted">Capacidad para analizar requisitos y diseñar soluciones
-                                        eficientes para problemas complejos.</p>
-                                </li>
-                            </ul>
-                        </div>
-                        <div class="about-image">
-                            <div class="image-wrapper">
-                                <img src="img/img-5.png" alt="Sobre Noe">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section id="skills" class="skills-section">
-                <div class="container">
-                    <div class="section-header">
-                        <span class="section-badge">Habilidades</span>
-                        <h2>Mis <span class="text-cyan">Competencias</span> Técnicas</h2>
-                        <p class="text-muted">He desarrollado diversas habilidades técnicas a lo largo de mi formación
-                            académica y proyectos personales.</p>
-                    </div>
-                    <div class="skills-cards">
-                        <div class="skill-card">
-                            <div class="card-header">
-                                <i data-lucide="code" class="text-cyan"></i>
-                                <h3>Desarrollo Frontend</h3>
-                            </div>
-                            <ul class="skill-list">
-                                <li><span class="dot-cyan"></span> HTML5 & CSS3</li>
-                                <li><span class="dot-cyan"></span> JavaScript</li>
-                                <li><span class="dot-cyan"></span> React</li>
-                            </ul>
-                        </div>
-                        <div class="skill-card">
-                            <div class="card-header">
-                                <i data-lucide="server" class="text-green"></i>
-                                <h3>Desarrollo Backend</h3>
-                            </div>
-                            <ul class="skill-list">
-                                <li><span class="dot-green"></span> Node.js</li>
-                                <li><span class="dot-green"></span> Java</li>
-                                <li><span class="dot-green"></span> Python</li>
-                            </ul>
-                        </div>
-                        <div class="skill-card">
-                            <div class="card-header">
-                                <i data-lucide="database" class="text-blue"></i>
-                                <h3>Bases de Datos / Idiomas</h3>
-                            </div>
-                            <ul class="skill-list">
-                                <li><span class="dot-blue"></span> MySQL</li>
-                                <li><span class="dot-blue"></span> SQL Server</li>
-                                <li><span class="dot-blue"></span> Inglés B1</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section id="projects" class="projects-section">
-                <div class="container">
-                    <div class="section-header">
-                        <span class="section-badge">Proyectos</span>
-                        <h2>Mis <span class="text-cyan">Trabajos</span> Recientes</h2>
-                        <p class="text-muted">Estos son algunos de los proyectos en los que he trabajado durante mi
-                            formación académica.</p>
-                    </div>
-                    <div class="project-cards">
-                        <div class="project-card">
-                            <div class="card-image">
-                                <img src="img/img-2.jpeg" alt="Proyecto 1">
-                            </div>
-                            <div class="card-content">
-                                <h3>Sistema de Gestión Académica</h3>
-                                <p class="text-muted">Aplicación web para la gestión de estudiantes, cursos y
-                                    calificaciones.</p>
-                                <p class="card-description">Desarrollado con React, Node.js y MySQL. Implementa
-                                    autenticación, roles y reportes.</p>
-                            </div>
-                            <button class="btn-card-outline">Ver Detalles</button>
-                        </div>
-                        <div class="project-card">
-                            <div class="card-image">
-                                <img src="img/img-3.webp" alt="Proyecto 2">
-                            </div>
-                            <div class="card-content">
-                                <h3>E-commerce de Productos Locales</h3>
-                                <p class="text-muted">Plataforma para la venta de productos artesanales de la región.
-                                </p>
-                                <p class="card-description">Construido con Next.js, Tailwind CSS y MongoDB. Incluye
-                                    carrito de compras y pasarela de pagos.</p>
-                            </div>
-                            <button class="btn-card-outline">Ver Detalles</button>
-                        </div>
-                        <div class="project-card">
-                            <div class="card-image">
-                                <img src="img/img-4.webp" alt="Proyecto 3">
-                            </div>
-                            <div class="card-content">
-                                <h3>App Móvil de Turismo</h3>
-                                <p class="text-muted">Aplicación para explorar lugares turísticos de Ayacucho.</p>
-                                <p class="card-description">Desarrollada con React Native y Firebase. Incluye mapas,
-                                    reseñas y recomendaciones.</p>
-                            </div>
-                            <button class="btn-card-outline">Ver Detalles</button>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section id="education" class="education-section">
-                <div class="container">
-                    <div class="section-header">
-                        <span class="section-badge">Educación</span>
-                        <h2>Mi <span class="text-cyan">Formación</span> Académica</h2>
-                        <p class="text-muted">Mi trayectoria educativa y certificaciones obtenidas.</p>
-                    </div>
-                    <div class="education-items">
-                        <div class="education-item">
-                            <div class="education-header">
-                                <h3>Ingeniería de Sistemas</h3>
-                                <span class="badge-current">Actual</span>
-                            </div>
-                            <p class="text-muted">Universidad Nacional San Cristóbal de Huamanga</p>
-                            <p class="education-date">2022 - Presente</p>
-                            <p>Formación en desarrollo de software, bases de datos, redes, inteligencia artificial y
-                                gestión de proyectos.</p>
-                        </div>
-                        <div class="education-item">
-                            <div class="education-header">
-                                <h3>Curso de especialización en Desarrollo Web</h3>
-                                <span class="badge-completed">Completado</span>
-                            </div>
-                            <p class="text-muted">Plataforma de Cursos Online</p>
-                            <p class="education-date">2023</p>
-                            <p>Especialización en tecnologías web modernas, incluyendo HTML5, CSS3, JavaScript, React y
-                                Node.js.</p>
-                        </div>
-                        <div class="education-item">
-                            <div class="education-header">
-                                <h3>Curso de Bases de Datos Avanzadas</h3>
-                                <span class="badge-completed">Completado</span>
-                            </div>
-                            <p class="text-muted">Universidad Nacional de Ingenieria</p>
-                            <p class="education-date">2024</p>
-                            <p>Formación en diseño, optimización y administración de bases de datos relacionales y
-                                NoSQL.</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section id="contact" class="contact-section">
-                <div class="container">
-                    <div class="section-header">
-                        <span class="section-badge">Contacto</span>
-                        <h2>¡<span class="text-cyan">Hablemos</span>!</h2>
-                        <p class="text-muted">¿Tienes algún proyecto en mente? No dudes en contactarme.</p>
-                    </div>
-                    <div class="contact-content">
-                        <div class="contact-info">
-                            <div class="info-item">
-                                <i data-lucide="user" class="text-cyan"></i>
-                                <div>
-                                    <h4>Nombre</h4>
-                                    <p class="text-muted">Noe Yupanqui Santiago</p>
+                            <div class="hero-image">
+                                <div class="image-wrapper">
+                                    <img src="img/foto.jpeg" alt="Noe Yupanqui Santiago">
                                 </div>
                             </div>
-                            <div class="info-item">
-                                <i data-lucide="mail" class="text-cyan"></i>
-                                <div>
-                                    <h4>Email</h4>
-                                    <p class="text-muted">noe.yupanqui.27@unsch.edu.pe</p>
-                                </div>
-                            </div>
-                            <div class="info-item">
-                                <i data-lucide="linkedin" class="text-cyan"></i>
-                                <div>
-                                    <h4>LinkedIn</h4>
-                                    <p class="text-muted">linkedin.com/in/santiago-noe/</p>
-                                </div>
-                            </div>
-                            <div class="info-item">
-                                <i data-lucide="github" class="text-cyan"></i>
-                                <div>
-                                    <h4>GitHub</h4>
-                                    <p class="text-muted">github.com/santiago-noe</p>
-                                </div>
+                            <div class="hero-buttons">
+                                <button class="btn-primary" onclick="window.location.href='https://wa.me/945984518'">
+                                    Contactar <i data-lucide="arrow-right"></i>
+                                </button>
+                                <button class="btn-outline" onclick="window.location.href='#projects'">Ver
+                                    Proyectos</button>
                             </div>
                         </div>
-                        <div class="contact-form">
-                            <h3>Envíame un mensaje</h3>
-                            <p class="text-muted">Completa el formulario y me pondré en contacto contigo lo antes
-                                posible.</p>
-                            <form>
-                                <div class="form-row">
-                                    <div class="form-group">
-                                        <label for="first-name">Nombre</label>
-                                        <input type="text" id="first-name" placeholder="Tu nombre">
-                                    </div>
-                                    <div class="form-group">
-                                        <label for="last-name">Apellido</label>
-                                        <input type="text" id="last-name" placeholder="Tu apellido">
+                    </div>
+                </section>
+
+                    <section id="about-me" class="about-section">
+                        <div class="container">
+                            <div class="section-header">
+                                <span class="section-badge">Sobre Mí</span>
+                                <h2>Soy <span class="text-cyan">Noe Yupanqui Santiago</span></h2>
+                                <p class="text-muted">Estudiante apasionado de Ingeniería de Sistemas en la UNSCH, con un fuerte
+                                    interés en el desarrollo web, bases de datos y sistemas de información. Disfruto resolviendo
+                                    problemas complejos y creando soluciones tecnológicas que generen un impacto positivo.
+                                Pertenezco al tercio superior de mi carrera y cuento con nivel intermedio de inglés (B1).</p>
+                            </div>
+                            <div class="about-content">
+                                <div class="about-text">
+                                    <ul class="about-list">
+                                        <li>
+                                            <h3 class="text-cyan">Desarrollo Web Full Stack</h3>
+                                            <p class="text-muted">Experiencia en desarrollo frontend y backend, creando
+                                            aplicaciones web modernas, accesibles y responsivas.</p>
+                                        </li>
+                                        <li>
+                                            <h3 class="text-cyan">Bases de Datos</h3>
+                                            <p class="text-muted">Conocimiento en diseño, implementación, modelado y optimización
+                                                de bases de datos relacionales y NoSQL.</p>
+                                        </li>
+                                        <li>
+                                            <h3 class="text-cyan">Análisis de Sistemas</h3>
+                                            <p class="text-muted">Capacidad para analizar requisitos y diseñar soluciones
+                                            eficientes y escalables para problemas complejos.</p>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="about-image">
+                                    <div class="image-wrapper">
+                                        <img src="img/img-5.png" class="profile_image" alt="Sobre Noe Yupanqui">
                                     </div>
                                 </div>
-                                <div class="form-group">
-                                    <label for="email">Email</label>
-                                    <input type="email" id="email" placeholder="tu@email.com">
-                                </div>
-                                <div class="form-group">
-                                    <label for="message">Mensaje</label>
-                                    <textarea id="message" placeholder="Escribe tu mensaje aquí..."></textarea>
-                                </div>
-                                <button type="submit" class="btn-primary">Enviar Mensaje</button>
-                            </form>
+                            </div>
                         </div>
+                    </section>
+
+                    <section id="skills" class="skills-section">
+                        <div class="container">
+                            <div class="section-header">
+                                <span class="section-badge">Habilidades</span>
+                                <h2>Mis <span class="text-cyan">Competencias</span> Técnicas</h2>
+                                <p class="text-muted">Tecnologías, lenguajes y herramientas que domino en mi formación
+                                    académica y proyectos de desarrollo.</p>
+                            </div>
+
+                                        <div class="all_skills">
+                                            <div class="skill">
+                                                <div class="skill-icon skill-html">
+                                                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                                        <path d="M3 2l1.64 18.42L12 22.5l7.36-2.08L21 2H3zm14.32 5.95H8.95l.2 2.28h7.97l-.61 6.76L12 18.23l-4.51-1.24-.31-3.44h2.25l.16 1.75 2.41.65 2.41-.65.26-2.83H7.12L6.52 5.7h10.98l-.18 2.25z" />
+                                                    </svg>
+                                                </div>
+                                                <h6>HTML5</h6>
+                                                <p>3 años de experiencia</p>
+                                            </div>
+
+                                                    <div class="skill">
+                                                        <div class="skill-icon skill-css">
+                                                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                                                <path d="M3 2l1.64 18.42L12 22.5l7.36-2.08L21 2H3zm14.2 5.83l-.22 2.43-4.96 2.13h4.76l-.54 5.93L12 19.5l-4.24-1.18-.29-3.17h2.26l.15 1.62 2.12.58 2.13-.58.24-2.46H7.27l-.2-2.22 5.18-2.16H6.88l-.2-2.13h10.52z" />
+                                                            </svg>
+                                                        </div>
+                                                        <h6>CSS3</h6>
+                                                        <p>3 años de experiencia</p>
+                                                    </div>
+
+                                                            <div class="skill">
+                                                                <div class="skill-icon skill-js">
+                                                                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                                                        <path
+                                                                            d="M3 3h18v18H3V3zm9.73 14.37c0 1.48-.87 2.16-2.13 2.16-.92 0-1.56-.47-1.92-1.17l1.39-.84c.21.37.41.68.84.68.42 0 .68-.16.68-.8V12.5h1.64v4.87zm4.91 2.16c-1.45 0-2.38-.69-2.84-1.59l1.39-.8c.36.59.82 1.03 1.65 1.03.69 0 1.13-.35 1.13-.83 0-.58-.46-.78-1.23-1.12l-.42-.18c-1.22-.52-2.03-1.17-2.03-2.55 0-1.27.97-2.24 2.48-2.24 1.08 0 1.85.37 2.41 1.35l-1.32.85c-.29-.52-.6-.73-1.09-.73-.5 0-.82.32-.82.73 0 .51.32.72 1.05 1.03l.42.18c1.44.62 2.25 1.24 2.25 2.66 0 1.52-1.2 2.31-2.83 2.31z" />
+                                                                    </svg>
+                                                                </div>
+                                                                <h6>JavaScript</h6>
+                                                                <p>2 años de experiencia</p>
+                                                            </div>
+
+                                                            <div class="skill">
+                                                                <div class="skill-icon skill-react">
+                                                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                                                                        <circle cx="12" cy="12" r="2.1" fill="currentColor" stroke="none" />
+                                                                        <ellipse cx="12" cy="12" rx="10" ry="4" />
+                                                                        <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)" />
+                                                                        <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)" />
+                                                                    </svg>
+                                                                </div>
+                                                                <h6>React</h6>
+                                                                <p>2 años de experiencia</p>
+                                                            </div>
+
+                                                            <div class="skill">
+                                                                <div class="skill-icon skill-node">
+                                                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                                                                        <path stroke-linejoin="round" d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5L12 2.5z" />
+                                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 15V9l5 6V9" />
+                                                                    </svg>
+                                                                </div>
+                                                                <h6>Node.js</h6>
+                                                                <p>2 años de experiencia</p>
+                                                            </div>
+
+                                                            <div class="skill">
+                                                                <div class="skill-icon skill-java">
+                                                                    <i data-lucide="coffee"></i>
+                                                                </div>
+                                                                <h6>Java</h6>
+                                                                <p>2 años de experiencia</p>
+                                                            </div>
+
+                                                            <div class="skill">
+                                                                <div class="skill-icon skill-python">
+                                                                    <i data-lucide="terminal"></i>
+                                                                </div>
+                                                                <h6>Python</h6>
+                                                                <p>2 años de experiencia</p>
+                                                            </div>
+
+                                                            <div class="skill">
+                                                                <div class="skill-icon skill-db">
+                                                                    <i data-lucide="database"></i>
+                                                                </div>
+                                                                <h6>MySQL &amp; SQL Server</h6>
+                                                                <p>2 años de experiencia</p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                    </section>
+
+                    <section id="projects" class="projects-section">
+                        <div class="container">
+                            <div class="section-header">
+                                <span class="section-badge">Proyectos</span>
+                                <h2>Mis <span class="text-cyan">Trabajos</span> Recientes</h2>
+                                <p class="text-muted">Estos son algunos de los proyectos en los que he trabajado durante mi
+                                formación académica y práctica profesional.</p>
+                            </div>
+                                <div id="projects-container" class="project-cards projects-container">
+                                    <div class="project-card">
+                                        <div class="card-image">
+                                            <img src="img/img-2.jpeg" alt="Sistema de Gestión Académica">
+                                        </div>
+                                        <div class="card-content">
+                                            <h3>Sistema de Gestión Académica</h3>
+                                            <p class="text-muted">Aplicación web integral para la administración de estudiantes,
+                                                matrículas, cursos y calificaciones.</p>
+                                            <p class="card-description">Desarrollado con React, Node.js y MySQL. Implementa
+                                            autenticación segura, control de roles y reportes automáticos.</p>
+                                        </div>
+                                        <button class="btn-card-outline" onclick="window.location.href='#contact'">Ver Detalles</button>
+                                    </div>
+                                    <div class="project-card">
+                                        <div class="card-image">
+                                            <img src="img/img-3.webp" alt="E-commerce de Productos Locales">
+                                        </div>
+                                        <div class="card-content">
+                                            <h3>E-commerce de Productos Locales</h3>
+                                            <p class="text-muted">Plataforma digital orientada a la comercialización de productos
+                                                artesanales de la región ayacuchana.</p>
+                                            <p class="card-description">Construido con Next.js, Tailwind CSS y MongoDB. Incluye
+                                            catálogo filtrable, carrito de compras y pasarela de pagos.</p>
+                                        </div>
+                                        <button class="btn-card-outline" onclick="window.location.href='#contact'">Ver Detalles</button>
+                                    </div>
+                                    <div class="project-card">
+                                        <div class="card-image">
+                                            <img src="img/img-4.webp" alt="App Móvil de Turismo">
+                                        </div>
+                                        <div class="card-content">
+                                            <h3>App Móvil de Turismo</h3>
+                                            <p class="text-muted">Aplicación móvil interactiva para descubrir rutas y atractivos
+                                                turísticos culturales de Ayacucho.</p>
+                                            <p class="card-description">Desarrollada con React Native y Firebase. Incluye mapas
+                                                geolocalizados, reseñas de usuarios y recomendaciones.</p>
+                                        </div>
+                                        <button class="btn-card-outline" onclick="window.location.href='#contact'">Ver Detalles</button>
+                                    </div>
+                                </div>
+                            </div>
+                    </section>
+
+                    <section id="recommendations" class="recommendations-section">
+                        <div class="container">
+                            <div class="section-header">
+                                <span class="section-badge">Recomendaciones</span>
+                                <h2>Lo que dicen <span class="text-cyan">sobre mí</span></h2>
+                                <p class="text-muted">Comentarios de compañeros de equipo, docentes y colaboradores sobre mi
+                                    desempeño técnico y trabajo en equipo.</p>
+                            </div>
+
+                            <div class="all_recommendations" id="all_recommendations">
+                                <div class="recommendation">
+                                    <span>&#8220;</span>
+                                    Noe aprende con gran rapidez y domina con soltura los conceptos clave del desarrollo web.
+                                    Tiene una excelente actitud, trabaja muy bien en equipo y propone soluciones claras ante
+                                    problemas complejos.
+                                    <span>&#8221;</span>
+                                </div>
+                                <div class="recommendation">
+                                    <span>&#8220;</span>
+                                    Trabajar junto a Noe en nuestros proyectos académicos fue una experiencia excelente. Destaca
+                                    por su responsabilidad, su dominio en bases de datos y su cuidado por cada detalle del
+                                    código.
+                                    <span>&#8221;</span>
+                                </div>
+                                <div class="recommendation">
+                                    <span>&#8220;</span>
+                                    Colaboré con Noe en el diseño de una aplicación web y demostró gran compromiso desde el
+                                    primer día. Su capacidad analítica y disposición para ayudar aportan mucho valor al equipo.
+                                    <span>&#8221;</span>
+                                </div>
+                            </div>
+
+                            <div class="recommendation-form-wrapper">
+                                <fieldset class="recommendation-fieldset">
+                                    <legend class="introduction">Dejar una Recomendación</legend>
+                                    <div class="form-group">
+                                        <label for="recommender_name">Nombre (Opcional)</label>
+                                        <input type="text" id="recommender_name" placeholder="Tu nombre o cargo">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="new_recommendation">Mensaje</label>
+                                        <textarea id="new_recommendation" rows="4" placeholder="Escribe tu recomendación sobre Noe..."></textarea>
+                                    </div>
+                                    <div class="flex_center">
+                                        <button type="button" id="recommend_btn" class="btn-primary" onclick="addRecommendation()">Enviar Recomendación</button>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="education" class="education-section">
+                        <div class="container">
+                            <div class="section-header">
+                                <span class="section-badge">Educación</span>
+                                <h2>Mi <span class="text-cyan">Formación</span> Académica</h2>
+                                <p class="text-muted">Mi trayectoria educativa y certificaciones obtenidas.</p>
+                            </div>
+                            <div class="education-items">
+                                <div class="education-item">
+                                    <div class="education-header">
+                                        <h3>Ingeniería de Sistemas</h3>
+                                        <span class="badge-current">Actual</span>
+                                    </div>
+                                    <p class="text-muted">Universidad Nacional San Cristóbal de Huamanga</p>
+                                    <p class="education-date">2022 - Presente</p>
+                                    <p>Formación en desarrollo de software, bases de datos, redes, inteligencia artificial y
+                                        gestión de proyectos.</p>
+                                </div>
+                                <div class="education-item">
+                                    <div class="education-header">
+                                        <h3>Curso de especialización en Desarrollo Web</h3>
+                                        <span class="badge-completed">Completado</span>
+                                    </div>
+                                    <p class="text-muted">Plataforma de Cursos Online</p>
+                                    <p class="education-date">2023</p>
+                                    <p>Especialización en tecnologías web modernas, incluyendo HTML5, CSS3, JavaScript, React y
+                                        Node.js.</p>
+                                </div>
+                                <div class="education-item">
+                                    <div class="education-header">
+                                        <h3>Curso de Bases de Datos Avanzadas</h3>
+                                        <span class="badge-completed">Completado</span>
+                                    </div>
+                                    <p class="text-muted">Universidad Nacional de Ingeniería</p>
+                                    <p class="education-date">2024</p>
+                                    <p>Formación en diseño, optimización y administración de bases de datos relacionales y
+                                        NoSQL.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="contact" class="contact-section">
+                        <div class="container">
+                            <div class="section-header">
+                                <span class="section-badge">Contacto</span>
+                                <h2>¡<span class="text-cyan">Hablemos</span>!</h2>
+                                <p class="text-muted">¿Tienes algún proyecto en mente? No dudes en contactarme.</p>
+                            </div>
+                            <div class="contact-content">
+                                <div class="contact-info">
+                                    <div class="info-item">
+                                        <i data-lucide="user" class="text-cyan"></i>
+                                        <div>
+                                            <h4>Nombre</h4>
+                                            <p class="text-muted">Noe Yupanqui Santiago</p>
+                                        </div>
+                                    </div>
+                                    <div class="info-item">
+                                        <i data-lucide="mail" class="text-cyan"></i>
+                                        <div>
+                                            <h4>Email</h4>
+                                            <p class="text-muted">noe.yupanqui.27@unsch.edu.pe</p>
+                                        </div>
+                                    </div>
+                                    <div class="info-item">
+                                        <i data-lucide="linkedin" class="text-cyan"></i>
+                                        <div>
+                                            <h4>LinkedIn</h4>
+                                            <p class="text-muted">linkedin.com/in/santiago-noe/</p>
+                                        </div>
+                                    </div>
+                                    <div class="info-item">
+                                        <i data-lucide="github" class="text-cyan"></i>
+                                        <div>
+                                            <h4>GitHub</h4>
+                                            <p class="text-muted">github.com/santiago-noe</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="contact-form">
+                                    <h3>Envíame un mensaje</h3>
+                                    <p class="text-muted">Completa el formulario y me pondré en contacto contigo lo antes
+                                        posible.</p>
+                                    <form>
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label for="first-name">Nombre</label>
+                                                <input type="text" id="first-name" placeholder="Tu nombre">
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="last-name">Apellido</label>
+                                                <input type="text" id="last-name" placeholder="Tu apellido">
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="email">Email</label>
+                                            <input type="email" id="email" placeholder="tu@email.com">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="message">Mensaje</label>
+                                            <textarea id="message" placeholder="Escribe tu mensaje aquí..."></textarea>
+                                        </div>
+                                        <button type="submit" class="btn-primary">Enviar Mensaje</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+            </main>
+
+            <footer class="portfolio-footer">
+                <div class="container">
+                    <p>© 2026 Noe Yupanqui Santiago. Todos los derechos reservados.</p>
+                    <div class="social-links">
+                            <a href="https://github.com/santiago-noe" aria-label="GitHub"><i data-lucide="github"></i></a>
+                            <a href="https://www.linkedin.com/in/santiago-noe/" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+                            <a href="mailto:noe.yupanqui.27@unsch.edu.pe?subject=Contacto desde Portafolio" aria-label="Email">
+                                <i data-lucide="mail"></i>
+                            </a>
                     </div>
                 </div>
-            </section>
-        </main>
+            </footer>
+    </div>
 
-        <footer class="portfolio-footer">
-            <div class="container">
-                <p>© 2023 Noe. Todos los derechos reservados.</p>
-                <div class="social-links">
-                    <a href="https://github.com/santiago-noe"><i data-lucide="github"></i></a>
-                    <a href="https://www.linkedin.com/in/santiago-noe/"><i data-lucide="linkedin"></i></a>
-                    <a href="mailto:noe.yupanqui.27@unsch.edu.pe?subject=Contacto desde Portafolio">
-                        <i data-lucide="mail"></i>
-                    </a>
-                </div>
-            </div>
-        </footer>
+    <div class="iconbutton">
+        <a href="#home" aria-label="Volver al inicio">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="white" width="63px">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11.25l-3-3m0 0l-3 3m3-3v7.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+        </a>
+    </div>
+
+    <div class="popup flex_center" id="popup" role="dialog" aria-modal="true" aria-labelledby="popup-message">
+        <div class="popup-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+        </div>
+        <h3 id="popup-message">¡Gracias por dejar tu recomendación!</h3>
+        <button type="button" onclick="showPopup(false)">Aceptar</button>
     </div>
 
     <script src="https://unpkg.com/lucide@latest"></script>
