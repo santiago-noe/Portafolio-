@@ -1318,6 +1318,11 @@ button:focus-visible {
 
 /* El menú completo solo aparece cuando hay espacio para todos los enlaces */
 @media (min-width: 1120px) {
+    /* Escala general del 90 % en computadora */
+    html {
+        zoom: 0.9;
+    }
+
     .desktop-nav {
         display: flex;
         gap: 1.4rem;
