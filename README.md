@@ -10,11 +10,12 @@ Portafolio web de una sola página moderno y responsive para presentar mi perfil
 - Secciones organizadas:
   - Inicio (`#home`) con navegación fija y descarga de CV
   - Sobre mí (`#about-me`)
+  - Experiencia laboral (`#experience`)
   - Habilidades técnicas (`#skills`) con 8 competencias e iconos
-  - Proyectos destacados (`#projects`)
+  - Proyectos publicados (`#projects`) con captura y enlace a cada sitio
   - Recomendaciones (`#recommendations`) con formulario interactivo y ventana emergente de confirmación
   - Formación académica (`#education`)
-  - Contacto directo (`#contact`)
+  - Contacto directo (`#contact`) con formulario que prepara un correo
 - Botón flotante para regresar al inicio de la página
 
 ## Tecnologías utilizadas
@@ -22,7 +23,7 @@ Portafolio web de una sola página moderno y responsive para presentar mi perfil
 | Área | Tecnologías |
 |---|---|
 | Frontend | HTML5, CSS3, JavaScript |
-| Iconos | [Lucide Icons](https://lucide.dev) y SVG inline |
+| Iconos | [Lucide Icons](https://lucide.dev) incluidos como SVG en la página |
 | Tipografía | Plus Jakarta Sans e Inter |
 
 ## Estructura del proyecto
@@ -31,7 +32,7 @@ Portafolio web de una sola página moderno y responsive para presentar mi perfil
 Portafolio-/
 ├── index.html   # Página principal del portafolio
 ├── style.css    # Estilos CSS personalizados y responsive
-├── script.js    # Descarga de CV, menú móvil, recomendaciones y popup
+├── script.js    # Menú, recomendaciones, popup y formulario de contacto
 ├── CV.pdf       # Currículum descargable
 ├── README.md    # Documentación del proyecto
 └── img/         # Imágenes del portafolio y proyectos
