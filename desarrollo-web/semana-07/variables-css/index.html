@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jane Doe — Desarrolladora de Tecnología Creativa</title>
+  <style>
+    /* =========================================================
+       FASE 2: Añadir valores (variables CSS en :root)
+       Paleta elegida con un generador de paletas (FASE 3).
+       Para cambiar todo el tema, solo cambia estos valores.
+       ========================================================= */
+    :root {
+      --primary-color: #3498db;     /* azul: títulos y enlaces */
+      --secondary-color: #2ecc71;   /* verde: bordes y detalles */
+      --text-color: #2c3e50;        /* texto principal (azul oscuro) */
+      --background-color: #f4fbf6;  /* fondo general (verde muy claro) */
+      --card-color: #ffffff;        /* fondo de las secciones */
+    }
+
+    /* Diseño en columnas (código original) */
+    .grid { display: grid; gap: 12px; }
+    .two-col { display: grid; gap: 12px; }
+    @media (min-width: 720px) {
+      .grid { grid-template-columns: 2fr 1fr; }
+      .two-col { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* FASE 2: usar las variables en el body */
+    body {
+      background-color: var(--background-color);
+      color: var(--text-color);
+      margin: 16px;
+      font-family: Arial, sans-serif;
+    }
+
+    header, nav, main, aside, footer, section {
+      border: 1px solid var(--secondary-color);
+      padding: 10px;
+      margin-bottom: 12px;
+      border-radius: 8px;
+    }
+
+    section {
+      background-color: var(--card-color);
+    }
+
+    /* =========================================================
+       FASE 3: Profundizar el tema
+       header y footer con colores inversos al contenido
+       ========================================================= */
+    header,
+    footer {
+      background-color: var(--text-color);
+      color: var(--background-color);
+    }
+
+    header h1 {
+      color: var(--secondary-color);
+      margin-top: 0;
+    }
+
+    header span {
+      display: inline-block;
+      margin-right: 12px;
+    }
+
+    h2 {
+      color: var(--primary-color);
+      border-bottom: 2px solid var(--secondary-color);
+      padding-bottom: 4px;
+    }
+
+    h3 {
+      color: var(--text-color);
+    }
+
+    strong {
+      color: var(--primary-color);
+    }
+
+    footer {
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div>
+    <header>
+      <div>
+        <h1>Jane Doe</h1>
+        <div>Tecnóloga creativa y desarrolladora</div>
+        <p>Combino narrativa, código y tecnologías emergentes para crear prototipos de experiencias humanas y divertidas.</p>
+      </div>
+      <div>
+        <span>📍 Brooklyn, NY</span>
+        <span>✉️ jane.doe@studio.fake</span>
+        <span>🌐 janedoe.dev</span>
+        <span>🎧 Programadora ambiental | Ceramista de fin de semana</span>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section>
+        <h2>Perfil</h2>
+        <p>Diseño y construyo prototipos interactivos para instalaciones, web y realidad mixta. Me apasionan la experimentación rápida, los sistemas claros y los equipos que hacen realidad ideas audaces.</p>
+      </section>
+
+      <section>
+        <h2>De un vistazo</h2>
+        <ul>
+          <li><strong>Experiencia</strong> más de 8 años creando tecnología creativa</li>
+          <li><strong>Especialidades</strong> Computación física, interfaces generativas, herramientas creativas</li>
+          <li><strong>Colaboraciones</strong> Museos, equipos de producto, artistas independientes</li>
+        </ul>
+      </section>
+    </div>
+
+    <section>
+      <h2>Habilidades principales</h2>
+      <p>JavaScript/TypeScript, WebGL, Three.js, GSAP, React, Node.js, Arduino, prototipado rápido, storyboarding.</p>
+    </section>
+
+    <section class="two-col">
+      <div>
+        <h2>Proyectos destacados</h2>
+        <div>
+          <h3>Lienzo sonoro inmersivo</h3>
+          <p>Visuales en tiempo real que reaccionan al audio para la inauguración de una galería; hecho con WebGL y shaders GLSL personalizados.</p>
+        </div>
+        <div>
+          <h3>Historia de marca jugable</h3>
+          <p>Micrositio interactivo que convirtió el lanzamiento de un producto en un juego corto; entregado en 4 semanas con React y GSAP.</p>
+        </div>
+        <div>
+          <h3>Cuaderno de bocetos en realidad mixta</h3>
+          <p>Prototipo que permitía a ilustradores dibujar en RA y exportar a la web; combinó Three.js, WebXR y un sistema de diseño ligero.</p>
+        </div>
+      </div>
+      <div>
+        <h2>Herramientas</h2>
+        <p>De Figma a código, TouchDesigner, Ableton para pruebas de sonido, Notion/FigJam, microservicios rápidos, flujos de trabajo en terminal, prototipado de funciones beta.</p>
+      </div>
+    </section>
+
+    <section class="two-col">
+      <div>
+        <h2>Experiencia</h2>
+        <div>
+          <h3>Tecnóloga creativa sénior — Studio North</h3>
+          <p>Lideró equipos multidisciplinarios en instalaciones interactivas y experiencias digitales; más de 12 lanzamientos.</p>
+          <p>2020 — Actualidad</p>
+        </div>
+        <div>
+          <h3>Ingeniera de prototipos — Indie Labs</h3>
+          <p>Creó pruebas de concepto rápidas para equipos de producto, convirtiendo presentaciones en demos funcionales en pocos días.</p>
+          <p>2017 — 2020</p>
+        </div>
+        <div>
+          <h3>Desarrolladora creativa — Independiente</h3>
+          <p>Trabajó con artistas y pequeñas marcas en sitios con mucha animación y proyecciones interactivas.</p>
+          <p>2015 — 2017</p>
+        </div>
+      </div>
+      <div>
+        <h2>Formación y reconocimientos</h2>
+        <div>
+          <h3>Licenciatura en Bellas Artes, Diseño Interactivo</h3>
+          <p>Parsons School of Design — Tesis sobre interfaces tangibles.</p>
+        </div>
+        <div>
+          <h3>Premios y prensa</h3>
+          <p>Destacada en Creative Coding Weekly; finalista en Awwwards por un micrositio inmersivo.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Disponible para colaboraciones remotas y prototipos rápidos. Construyamos algo brillante.
+    </footer>
+  </div>
+<a href="../index.html" class="dw-back" style="position:fixed;right:16px;bottom:16px;z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#060a12;color:#22d3ee;border:1px solid rgba(34,211,238,.45);font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.35)">← Semana 7 · Portafolio</a>
+</body>
+</html>

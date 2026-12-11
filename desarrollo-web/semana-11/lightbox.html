@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería con lightbox - Semana 11</title>
+    <link rel="stylesheet" href="../assets/demo.css">
+    <style>
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 0.8rem; }
+
+        .grid button { padding: 0; border: none; border-radius: 10px; overflow: hidden; background: none; }
+
+        .grid img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            transition: transform 0.3s, opacity 0.3s;
+        }
+
+        .grid button:hover img { transform: scale(1.06); opacity: 0.85; }
+
+        dialog {
+            margin: auto;
+            max-width: min(92vw, 1000px);
+            border: none;
+            border-radius: 12px;
+            background: #000;
+            color: #fff;
+            padding: 0;
+        }
+
+        dialog::backdrop { background: rgba(0, 0, 0, 0.85); }
+
+        dialog img { display: block; max-width: 100%; max-height: 78vh; }
+
+        .lb-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.7rem 0.9rem; background: #0b1220; }
+        .lb-bar p { font-size: 0.92rem; }
+        .lb-bar button { background: none; border: 1px solid var(--border); color: #fff; border-radius: 6px; padding: 0.3rem 0.7rem; }
+        .lb-bar button:hover { border-color: var(--accent); color: var(--accent); }
+    </style>
+</head>
+<body>
+    <div class="demo-bar">
+        <a href="./">← Semana 11 · Imágenes y componentes</a>
+        <span>Basado en W3Schools How To: Modal Images y Lightbox</span>
+    </div>
+
+    <main class="demo">
+        <h1>Galería con lightbox</h1>
+        <p class="intro">Haz clic en una miniatura para verla ampliada. Dentro de la vista grande puedes usar ← → y Escape.</p>
+
+        <section class="stage">
+            <h2>Demo</h2>
+            <div class="grid" id="gallery">
+                <button type="button"><img src="../semana-04/sitio-navegacion/imagenes/casa_rural.jpg" alt="Casa rural"></button>
+                <button type="button"><img src="../semana-04/sitio-navegacion/imagenes/casa_urbana.jpg" alt="Casa urbana"></button>
+                <button type="button"><img src="../semana-04/sitio-navegacion/imagenes/apartamento.jpg" alt="Apartamento"></button>
+                <button type="button"><img src="../../img/proyecto-ceba.webp" alt="Proyecto CEBA Joseph Lister"></button>
+                <button type="button"><img src="../../img/proyecto-qatu.webp" alt="Proyecto Qatu"></button>
+                <button type="button"><img src="../../img/proyecto-circulo.webp" alt="Aula virtual del Círculo de Abogados"></button>
+            </div>
+            <p class="how">En lugar de un <code>div</code> con <code>display: block</code>, se usa el elemento nativo <code>&lt;dialog&gt;</code> con <code>showModal()</code>: trae fondo, cierre con Escape y bloqueo del foco sin código extra.</p>
+        </section>
+    </main>
+
+    <dialog id="lightbox" aria-label="Imagen ampliada">
+        <img id="lb-image" src="" alt="">
+        <div class="lb-bar">
+            <button type="button" id="lb-prev" aria-label="Anterior">❮</button>
+            <p id="lb-caption"></p>
+            <button type="button" id="lb-next" aria-label="Siguiente">❯</button>
+            <button type="button" id="lb-close" aria-label="Cerrar">✕</button>
+        </div>
+    </dialog>
+
+    <script>
+        const images = [...document.querySelectorAll('#gallery img')];
+        const lightbox = document.getElementById('lightbox');
+        let index = 0;
+
+        function open(i) {
+            index = (i + images.length) % images.length;
+            const img = images[index];
+            document.getElementById('lb-image').src = img.src;
+            document.getElementById('lb-image').alt = img.alt;
+            document.getElementById('lb-caption').textContent = (index + 1) + ' / ' + images.length + ' · ' + img.alt;
+            if (!lightbox.open) lightbox.showModal();
+        }
+
+        images.forEach((img, i) => img.parentElement.addEventListener('click', () => open(i)));
+        document.getElementById('lb-prev').addEventListener('click', () => open(index - 1));
+        document.getElementById('lb-next').addEventListener('click', () => open(index + 1));
+        document.getElementById('lb-close').addEventListener('click', () => lightbox.close());
+
+        // Clic en el fondo oscuro: cierra
+        lightbox.addEventListener('click', (event) => { if (event.target === lightbox) lightbox.close(); });
+
+        lightbox.addEventListener('keydown', (event) => {
+            if (event.key === 'ArrowLeft') open(index - 1);
+            if (event.key === 'ArrowRight') open(index + 1);
+        });
+    </script>
+</body>
+</html>

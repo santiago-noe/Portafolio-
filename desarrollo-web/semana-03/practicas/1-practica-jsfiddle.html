@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!--
+  PRÁCTICA 1: Introducción al HTML (JSFiddle)
+  Versión de la página de Tom con TODOS los cambios de los ejercicios 1, 2 y 3 ya hechos.
+  Cada cambio está marcado con un comentario "EJERCICIO".
+-->
+<html lang="es">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <title>Demo de HTML</title>
+  <style>
+    body {
+      background-color: grey;            /* EJERCICIO 2.1: "tan" -> "grey" (también puedes probar blue, red, green, lightblue, yellow) */
+    }
+
+    p {
+      font-family: times;                /* EJERCICIO 2.2: "arial" -> "times" */
+      font-size: 15px;
+      color: white;
+    }
+
+    div {
+      background-color: white;
+      width: 400px;                      /* EJERCICIO 2.3: ancho cambiado a 400 píxeles */
+      padding: 5px;
+      border: 1px solid black;
+    }
+  </style>
+</head>
+<body>
+  <!-- EJERCICIO 1.1: "Tom" reemplazado por mi nombre -->
+  <h1>Bienvenidos a la página de Noe</h1>
+  <hr>
+
+  <!-- EJERCICIO 1.2: nuevo texto del párrafo -->
+  <p>
+    Estoy aprendiendo desarrollo web con HTML, CSS y JavaScript.
+  </p>
+
+  <!-- EJERCICIO 1.3: nuevo texto del div -->
+  <div>
+    Ya sé un poco de HTML, CSS y JavaScript.
+    Prueba el JavaScript que escribí haciendo clic en los botones de abajo.
+  </div>
+  <br>
+
+  <!-- EJERCICIO 3.2: el botón ahora llama a showtime() y muestra la hora -->
+  <button onclick="showtime()">Mostrar hora</button>
+
+  <!-- Botón original "Wish" (Saludar), para probar el EJERCICIO 3.1 -->
+  <button onclick="hello()">Saludar</button>
+
+  <script>
+    // EJERCICIO 3.1: mensaje cambiado a "Buenos días" (luego prueba "Hola, ¿cómo estás?")
+    function hello() {
+      alert("Buenos días");
+    }
+
+    // EJERCICIO 3.2: función que muestra la fecha y hora actual
+    function showtime() {
+      var now = new Date();
+      alert("Fecha y hora actual: " + now.toLocaleString("es-PE"));
+    }
+  </script>
+<a href="../index.html" class="dw-back" style="position:fixed;right:16px;bottom:16px;z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#060a12;color:#22d3ee;border:1px solid rgba(34,211,238,.45);font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.35)">← Semana 3 · Portafolio</a>
+</body>
+</html>

@@ -13,6 +13,7 @@ Portafolio web de una sola página moderno y responsive para presentar mi perfil
   - Experiencia laboral (`#experience`)
   - Habilidades técnicas (`#skills`) con 8 competencias e iconos
   - Proyectos publicados (`#projects`) con captura y enlace a cada sitio
+  - Portafolio del curso de Desarrollo Web (`#web-dev`) con acceso a las 12 semanas
   - Recomendaciones (`#recommendations`) con formulario interactivo y ventana emergente de confirmación
   - Formación académica (`#education`)
   - Contacto directo (`#contact`) con formulario que prepara un correo
@@ -34,6 +35,7 @@ Portafolio-/
 ├── style.css    # Estilos CSS personalizados y responsive
 ├── script.js    # Menú, recomendaciones, popup y formulario de contacto
 ├── CV.pdf       # Currículum descargable
+├── desarrollo-web/  # Portafolio del curso: índice, 12 semanas y demos How To
 ├── README.md    # Documentación del proyecto
 └── img/         # Imágenes del portafolio y proyectos
 ```

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<!-- LECTURA: Etiquetas y elementos estructurales comunes de HTML5 (todos los ejemplos en una página) -->
+<html lang="es">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <title>Elementos estructurales de HTML5</title>
+</head>
+<body>
+  <!-- Comentarios: esto no se muestra en el navegador -->
+
+  <!-- <nav>: elementos de navegación -->
+  <nav>
+    <div class="menu">
+      <a href="#">Inicio</a> |
+      <a href="about.html">Acerca de</a> |
+      <a href="register.html">Registrarse</a> |
+      <a href="#">Iniciar sesión</a>
+    </div>
+  </nav>
+
+  <!-- <div>: agrupa contenido sin significado semántico -->
+  <div>
+    <h1>Este es un encabezado dentro de un div</h1>
+    <p>Este es un texto dentro de un div.</p>
+  </div>
+
+  <!-- <section>: agrupa contenido que tiene un tema -->
+  <section>
+    <h1>Sección 1</h1>
+    <p>Este texto está relacionado con la sección 1.</p>
+  </section>
+  <section>
+    <h1>Sección 2</h1>
+    <p>Este texto está relacionado con la sección 2.</p>
+  </section>
+
+  <!-- <article>: contenido autónomo -->
+  <article>
+    <h1>Artículo 1</h1>
+    <p>Este párrafo trata solo del artículo uno y tiene sentido por sí mismo, sin el resto del código.</p>
+  </article>
+  <article>
+    <h1>Artículo 2</h1>
+    <p>Este párrafo trata solo del artículo dos y tiene sentido por sí mismo, sin el resto del código.</p>
+  </article>
+
+  <!-- <header> y <footer> dentro de un article -->
+  <article>
+    <header>
+      <h1>Protestas en la cumbre del G8</h1>
+    </header>
+    <div>
+      <section id="public">
+        <h1>Manifestaciones públicas</h1>
+        <p>...más...</p>
+      </section>
+      <section id="control">
+        <h1>Control de multitudes</h1>
+        <p>...más...</p>
+      </section>
+    </div>
+    <footer>
+      <p>Publicado hoy.</p>
+    </footer>
+  </article>
+
+  <!-- <aside>: información complementaria -->
+  <p>Este es un párrafo que menciona un concepto de pasada y sigue explicando la idea principal.</p>
+  <aside>
+    <h4>Definición del concepto</h4>
+    <p>Aquí se explica el concepto mencionado en el párrafo, por si el lector lo necesita. Sin embargo, no le quita importancia al contenido principal.</p>
+  </aside>
+
+  <!-- <figure> y <figcaption> -->
+  <figure>
+    <img src="images/IDSNlogo.png" width="500" height="500" alt="Logo de IBM Developer Skills Network"/>
+    <figcaption>Logo de IBM Developer Skills Network</figcaption>
+  </figure>
+
+  <!-- <audio> con <source> -->
+  <audio controls>
+    <source src="soundtrack.mp3" type="audio/mpeg">
+    <source src="soundtrack.ogg" type="audio/ogg">
+    Tu navegador no es compatible con los formatos de audio proporcionados.
+  </audio>
+
+  <!-- <canvas> dibujado con JavaScript -->
+  <canvas>
+    Tu navegador no es compatible con la etiqueta canvas.
+  </canvas>
+  <script>
+    var canvas = document.getElementsByTagName("canvas")[0];
+    var context = canvas.getContext("2d");
+    context.fillRect(0, 0, 100, 100);
+  </script>
+
+  <!-- <embed>: incrusta recursos externos -->
+  <embed type="text/html" src="another_webpage.html">
+
+  <!-- <video> con <track> para subtítulos -->
+  <video controls>
+    <source src="common_html_elements.mp4" type="video/mp4">
+    <track src="english_subtitles.vtt" kind="subtitles" srclang="en" label="Inglés">
+    <track src="spanish_subtitles.vtt" kind="subtitles" srclang="es" label="Español">
+  </video>
+<a href="../index.html" class="dw-back" style="position:fixed;right:16px;bottom:16px;z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#060a12;color:#22d3ee;border:1px solid rgba(34,211,238,.45);font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.35)">← Semana 4 · Portafolio</a>
+</body>
+</html>

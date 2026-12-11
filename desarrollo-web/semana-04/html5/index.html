@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <!-- Este es el título de la página que aparece en la pestaña del navegador -->
+    <title>Conversión de unidades</title>
+  </head>
+  <body>
+    <!-- TAREA 1: estructura básica, encabezado y barra de navegación -->
+    <section id="home">
+      <!-- Este es el encabezado principal -->
+      <header><b>Conversión de unidades</b></header>
+      <nav>
+        <!-- Botón que lleva a la sección de temperatura -->
+        <a href="#temperature"><button>Temperatura</button></a>
+        <!-- Botón que lleva a la sección de peso -->
+        <a href="#weight"><button>Peso</button></a>
+        <!-- Botón que lleva a la sección de distancia -->
+        <a href="#distance"><button>Distancia</button></a>
+      </nav>
+    </section>
+
+    <div id="all-conversion-sections">
+      <!-- Aquí van las secciones de conversión de temperatura, peso y distancia -->
+
+      <!-- TAREA 2: conversión de temperatura (Celsius a Fahrenheit) -->
+      <section id="temperature">
+        <!-- Sección de conversión de temperatura -->
+        <div id="tmp">
+          <figure>
+            <img src="https://cf-courses-data.s3.us.cloud-object-storage.appdomain.cloud/IBMDeveloperSkillsNetwork-CD0101EN-SkillsNetwork/labs/Theia%20Labs/02%20-%20HTML5%20Elements/images/thermo.png" width="200px" alt="Termómetro"/>
+            <figcaption>Conversión de Celsius a Fahrenheit</figcaption>
+          </figure>
+
+          <article>
+            <!-- Elementos propios de la conversión de temperatura -->
+            <fieldset>
+              <legend>Temperatura</legend>
+              <!-- Etiqueta del dato de entrada -->
+              <label for="celsius">Celsius</label> <br/>
+              <input type="number" id="celsius"> <br/>
+
+              <!-- Botón de conversión -->
+              <button id="temperature-btn"> Convertir </button> <br/>
+
+              <!-- Resultado -->
+              <input type="number" id="fahrenheit"> <br/>
+              <label for="fahrenheit">Fahrenheit</label>
+            </fieldset>
+          </article>
+
+          <aside>
+            Para convertir de Celsius a Fahrenheit tú mismo, usa esta fórmula reemplazando la `C` por tu temperatura en grados Celsius: (C &times; 9/5) + 32
+          </aside>
+        </div>
+      </section>
+
+      <!-- TAREA 3: conversión de peso (kilogramos a libras) -->
+      <section id="weight">
+        <!-- Sección de conversión de peso -->
+        <div id="wgt">
+          <figure>
+            <img src="https://cf-courses-data.s3.us.cloud-object-storage.appdomain.cloud/IBMDeveloperSkillsNetwork-CD0101EN-SkillsNetwork/labs/Theia%20Labs/02%20-%20HTML5%20Elements/images/weight.png" width="200px" alt="Pesa"/>
+            <figcaption>Conversión de kilogramos a libras</figcaption>
+          </figure>
+
+          <article>
+            <!-- Elementos propios de la conversión de peso -->
+            <fieldset>
+              <legend>Peso</legend>
+              <!-- Etiqueta del dato de entrada -->
+              <label for="kilo">Kilogramos</label> <br/>
+              <input type="number" id="kilo"> <br/>
+
+              <!-- Botón de conversión -->
+              <button id="weight-btn"> Convertir </button> <br/>
+
+              <!-- Resultado -->
+              <input type="number" id="pounds"> <br/>
+              <label for="pounds">Libras</label>
+            </fieldset>
+          </article>
+
+          <aside>
+            Para convertir de kilogramos a libras tú mismo, usa esta fórmula reemplazando `kg` por tu peso en kilogramos: kg x 2.205
+          </aside>
+        </div>
+      </section>
+
+      <!-- TAREA 4: conversión de distancia (kilómetros a millas) -->
+      <section id="distance">
+        <!-- Sección de conversión de distancia -->
+        <div id="dst">
+          <figure>
+            <img src="https://cf-courses-data.s3.us.cloud-object-storage.appdomain.cloud/IBMDeveloperSkillsNetwork-CD0101EN-SkillsNetwork/labs/Theia%20Labs/02%20-%20HTML5%20Elements/images/speedo.png" width="200px" alt="Velocímetro"/>
+            <figcaption>Conversión de kilómetros a millas</figcaption>
+          </figure>
+
+          <article>
+            <!-- Elementos propios de la conversión de distancia -->
+            <fieldset>
+              <legend>Distancia</legend>
+              <!-- Etiqueta del dato de entrada -->
+              <label for="km">Kilómetros</label> <br/>
+              <input type="number" id="km"> <br/>
+
+              <!-- Botón de conversión -->
+              <button id="distance-btn"> Convertir </button> <br/>
+
+              <!-- Resultado -->
+              <input type="number" id="miles"> <br/>
+              <label for="miles">Millas</label>
+            </fieldset>
+          </article>
+
+          <aside>
+            Para convertir de kilómetros a millas tú mismo, usa esta fórmula reemplazando `km` por tu distancia en kilómetros: km &divide; 1.609
+          </aside>
+        </div>
+      </section>
+    </div>
+
+    <!-- TAREA 5: botón de inicio y pie de página -->
+    <div id="go-home">
+      <a href="#home">
+        <img src="https://cf-courses-data.s3.us.cloud-object-storage.appdomain.cloud/IBMDeveloperSkillsNetwork-CD0101EN-SkillsNetwork/labs/Theia%20Labs/02%20-%20HTML5%20Elements/images/home.svg" alt="Ir al inicio"/>
+      </a>
+    </div>
+
+    <footer>Aprende más sobre HTML como parte de la Certificación IBM Full Stack Cloud Developer</footer>
+  <a href="../index.html" class="dw-back" style="position:fixed;right:16px;bottom:16px;z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#060a12;color:#22d3ee;border:1px solid rgba(34,211,238,.45);font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.35)">← Semana 4 · Portafolio</a>
+</body>
+</html>

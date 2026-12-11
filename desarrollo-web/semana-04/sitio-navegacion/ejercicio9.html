@@ -1,0 +1,71 @@
+<!-- Indica que el documento es HTML5 -->
+<!doctype html>
+
+<!-- Abre el documento -->
+<html lang="es">
+  <!-- Datos de la página que no se ven en pantalla -->
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Permite mostrar tildes y la ñ correctamente -->
+    <meta charset="UTF-8">
+    <!-- Texto que aparece en la pestaña del navegador -->
+    <title>Respuesta ejercicio 8 </title>
+    <!-- Estilo del botón para volver al menú -->
+    <style>
+      .volver { display: inline-block; padding: 8px 14px; background: #1d2430; color: #ffffff; text-decoration: none; border-radius: 6px; margin-bottom: 12px; }
+      .volver:hover { background: #c62828; }
+    </style>
+  </head>
+
+  <!-- Todo lo que se ve en la página -->
+  <body>
+    <!-- Botón para regresar al menú principal de ejercicios -->
+    <a href="index.html" class="volver">&larr; Volver al menú</a>
+
+    <!-- Título principal -->
+    <h1>Registro</h1>
+
+    <!-- Abre el formulario; los botones actúan sobre lo que está dentro -->
+    <form>
+      <!-- Bloque del campo Nombre -->
+      <div>
+        <!-- Texto del campo; br hace un salto de línea -->
+        Nombre<br>
+        <!-- Caja de texto normal -->
+        <input type="text" name="nombre">
+      </div>
+
+      <!-- Bloque del campo Correo -->
+      <div>
+        Correo<br>
+        <!-- Caja que exige formato de correo (con @) -->
+        <input type="email" name="correo">
+      </div>
+
+      <!-- Bloque del campo Usuario -->
+      <div>
+        Usuario<br>
+        <!-- Caja de texto normal -->
+        <input type="text" name="usuario">
+      </div>
+
+      <!-- Bloque del campo Clave -->
+      <div>
+        Clave<br>
+        <!-- Caja que oculta lo escrito con puntos -->
+        <input type="password" name="clave">
+      </div>
+
+      <!-- Bloque de los botones -->
+      <div>
+        <!-- Botón que borra todos los datos -->
+        <input type="reset" value="Cancelar">
+        <!-- Botón que envía los datos -->
+        <input type="submit" value="Guardar">
+      </div>
+    <!-- Cierra el formulario -->
+    </form>
+  <a href="../index.html" class="dw-back" style="position:fixed;right:16px;bottom:16px;z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#060a12;color:#22d3ee;border:1px solid rgba(34,211,238,.45);font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.35)">← Semana 4 · Portafolio</a>
+</body>
+<!-- Cierra el documento -->
+</html>

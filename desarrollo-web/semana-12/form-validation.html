@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validación de formularios - Semana 12</title>
+    <link rel="stylesheet" href="../assets/demo.css">
+    <style>
+        form { display: grid; gap: 1rem; max-width: 460px; }
+        .field { display: grid; gap: 0.3rem; }
+        .field label { font-weight: 600; font-size: 0.92rem; }
+        .field input { padding: 0.65rem 0.9rem; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font: inherit; }
+        .field input:focus { outline: none; border-color: var(--accent); }
+        .field input[aria-invalid="true"] { border-color: var(--danger); }
+        .field input[aria-invalid="false"] { border-color: var(--ok); }
+        .error { color: var(--danger); font-size: 0.85rem; min-height: 1.2em; }
+
+        .password-wrap { position: relative; }
+        .password-wrap input { width: 100%; padding-right: 4.5rem; }
+        .password-wrap button { position: absolute; right: 0.4rem; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--accent); font-size: 0.85rem; }
+
+        .rules { list-style: none; font-size: 0.85rem; display: grid; gap: 0.2rem; }
+        .rules li { color: var(--danger); }
+        .rules li::before { content: '✗ '; }
+        .rules li.ok { color: var(--ok); }
+        .rules li.ok::before { content: '✓ '; }
+
+        .strength { height: 6px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+        .strength span { display: block; height: 100%; width: 0; transition: width 0.3s, background 0.3s; }
+
+        #success { color: var(--ok); font-weight: 600; }
+    </style>
+</head>
+<body>
+    <div class="demo-bar">
+        <a href="./">← Semana 12 · JavaScript y formularios</a>
+        <span>Basado en W3Schools How To: Password Validation, Toggle Password y Signup Form</span>
+    </div>
+
+    <main class="demo">
+        <h1>Validación de formularios</h1>
+        <p class="intro">Formulario de registro que revisa cada campo mientras escribes y explica qué falta. No envía ni guarda datos.</p>
+
+        <section class="stage">
+            <h2>Demo</h2>
+            <form id="signup" novalidate>
+                <div class="field">
+                    <label for="name">Nombre completo</label>
+                    <input id="name" name="name" autocomplete="name" required minlength="3" aria-describedby="name-error">
+                    <span class="error" id="name-error"></span>
+                </div>
+                <div class="field">
+                    <label for="email">Correo electrónico</label>
+                    <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
+                    <span class="error" id="email-error"></span>
+                </div>
+                <div class="field">
+                    <label for="password">Contraseña</label>
+                    <div class="password-wrap">
+                        <input id="password" name="password" type="password" autocomplete="new-password" required aria-describedby="rules">
+                        <button type="button" id="toggle-password" aria-pressed="false">Mostrar</button>
+                    </div>
+                    <div class="strength" aria-hidden="true"><span id="strength"></span></div>
+                    <ul class="rules" id="rules">
+                        <li data-rule="length">Al menos 8 caracteres</li>
+                        <li data-rule="upper">Una letra mayúscula</li>
+                        <li data-rule="lower">Una letra minúscula</li>
+                        <li data-rule="number">Un número</li>
+                    </ul>
+                </div>
+                <div class="field">
+                    <label for="confirm">Repite la contraseña</label>
+                    <input id="confirm" name="confirm" type="password" autocomplete="new-password" required aria-describedby="confirm-error">
+                    <span class="error" id="confirm-error"></span>
+                </div>
+                <button class="btn" type="submit">Crear cuenta</button>
+                <p id="success" role="status"></p>
+            </form>
+        </section>
+    </main>
+
+    <script>
+        const form = document.getElementById('signup');
+        const rules = {
+            length: (v) => v.length >= 8,
+            upper: (v) => /[A-ZÁÉÍÓÚÑ]/.test(v),
+            lower: (v) => /[a-záéíóúñ]/.test(v),
+            number: (v) => /\d/.test(v),
+        };
+        const colors = ['var(--danger)', 'var(--danger)', '#fbbf24', '#a3e635', 'var(--ok)'];
+
+        function setError(input, message) {
+            input.setAttribute('aria-invalid', message !== '');
+            const error = document.getElementById(input.id + '-error');
+            if (error) error.textContent = message;
+            return message === '';
+        }
+
+        const checks = {
+            name: (input) => setError(input, input.value.trim().length >= 3 ? '' : 'Escribe al menos 3 letras.'),
+            email: (input) => setError(input, input.validity.valid ? '' : 'Escribe un correo válido, como nombre@dominio.com.'),
+            password: (input) => {
+                let passed = 0;
+                document.querySelectorAll('#rules li').forEach((li) => {
+                    const ok = rules[li.dataset.rule](input.value);
+                    li.classList.toggle('ok', ok);
+                    if (ok) passed++;
+                });
+                const bar = document.getElementById('strength');
+                bar.style.width = (passed / 4) * 100 + '%';
+                bar.style.background = colors[passed];
+                input.setAttribute('aria-invalid', passed < 4);
+                return passed === 4;
+            },
+            confirm: (input) => setError(input, input.value && input.value === form.password.value ? '' : 'Las contraseñas no coinciden.'),
+        };
+
+        form.addEventListener('input', (event) => {
+            const check = checks[event.target.name];
+            if (check) check(event.target);
+            if (event.target.name === 'password' && form.confirm.value) checks.confirm(form.confirm);
+            document.getElementById('success').textContent = '';
+        });
+
+        form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            const results = Object.keys(checks).map((name) => checks[name](form[name]));
+            if (results.every(Boolean)) {
+                document.getElementById('success').textContent = '¡Cuenta creada! (demo: no se envió ningún dato)';
+                form.reset();
+                form.querySelectorAll('input').forEach((input) => input.removeAttribute('aria-invalid'));
+                checks.password(form.password);
+                form.password.removeAttribute('aria-invalid');
+            } else {
+                form.querySelector('[aria-invalid="true"]').focus();
+            }
+        });
+
+        document.getElementById('toggle-password').addEventListener('click', (event) => {
+            const show = form.password.type === 'password';
+            form.password.type = show ? 'text' : 'password';
+            event.target.textContent = show ? 'Ocultar' : 'Mostrar';
+            event.target.setAttribute('aria-pressed', show);
+        });
+    </script>
+</body>
+</html>

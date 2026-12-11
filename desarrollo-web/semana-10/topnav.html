@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barra de navegación adaptable - Semana 10</title>
+    <link rel="stylesheet" href="../assets/demo.css">
+    <style>
+        .topnav {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            background: var(--surface-2);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .topnav .brand { padding: 0.9rem 1.2rem; font-weight: 700; color: var(--accent); margin-right: auto; }
+
+        .topnav .links { display: flex; }
+
+        .topnav .links a {
+            padding: 0.9rem 1.1rem;
+            color: var(--text);
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .topnav .links a:hover { background: rgba(255, 255, 255, 0.06); }
+        .topnav .links a[aria-current="page"] { background: var(--accent); color: #04131a; }
+
+        .topnav .toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text);
+            padding: 0.9rem 1.2rem;
+            font-size: 1.3rem;
+        }
+
+        /* En pantallas pequeñas los enlaces se ocultan tras el botón ☰ */
+        @media (max-width: 640px) {
+            .topnav .toggle { display: block; }
+            .topnav .links { display: none; flex-direction: column; width: 100%; }
+            .topnav.open .links { display: flex; }
+            .topnav .links a { border-top: 1px solid var(--border); }
+        }
+
+        .preview-note { margin-top: 1rem; color: var(--muted); font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <div class="demo-bar">
+        <a href="./">← Semana 10 · Menús y navegación</a>
+        <span>Basado en W3Schools How To: Responsive Top Navigation</span>
+    </div>
+
+    <main class="demo">
+        <h1>Barra de navegación adaptable</h1>
+        <p class="intro">Menú horizontal que en móvil se convierte en un botón ☰. Achica la ventana por debajo de 640 px para ver el cambio.</p>
+
+        <section class="stage">
+            <h2>Demo</h2>
+            <nav class="topnav" id="topnav" aria-label="Demo">
+                <span class="brand">Mi sitio</span>
+                <button class="toggle" type="button" aria-expanded="false" aria-controls="topnav-links" aria-label="Abrir menú">☰</button>
+                <div class="links" id="topnav-links">
+                    <a href="#" aria-current="page">Inicio</a>
+                    <a href="#">Noticias</a>
+                    <a href="#">Contacto</a>
+                    <a href="#">Acerca de</a>
+                </div>
+            </nav>
+            <p class="preview-note" id="selected">Sección activa: Inicio</p>
+            <p class="how">Mejora respecto al ejemplo original: en lugar de cambiar la clase con <code>onclick</code> en el HTML, el botón usa <code>addEventListener</code> y actualiza <code>aria-expanded</code> para lectores de pantalla.</p>
+        </section>
+    </main>
+
+    <script>
+        const nav = document.getElementById('topnav');
+        const toggle = nav.querySelector('.toggle');
+
+        toggle.addEventListener('click', () => {
+            const open = nav.classList.toggle('open');
+            toggle.setAttribute('aria-expanded', open);
+        });
+
+        // Marca el enlace pulsado como página actual
+        nav.querySelectorAll('.links a').forEach((link) => {
+            link.addEventListener('click', (event) => {
+                event.preventDefault();
+                nav.querySelector('[aria-current]').removeAttribute('aria-current');
+                link.setAttribute('aria-current', 'page');
+                document.getElementById('selected').textContent = 'Sección activa: ' + link.textContent;
+                nav.classList.remove('open');
+                toggle.setAttribute('aria-expanded', false);
+            });
+        });
+    </script>
+</body>
+</html>

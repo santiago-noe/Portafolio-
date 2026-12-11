@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<!-- Página en español -->
+<html lang="es">
+
+<head>
+    <!-- Permite mostrar tildes y la ñ correctamente -->
+    <meta charset="UTF-8">
+    <!-- Hace que la página se adapte al celular -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Texto de la pestaña del navegador -->
+    <title>Conversor de Unidades</title>
+
+    <!-- ===================== CSS (estilos) ===================== -->
+    <style>
+        /* Estilo general de toda la página */
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #1d2430;
+            margin: 0;
+        }
+
+        /* Encabezado con fondo de color */
+        header {
+            background: #1d4e89;
+            color: #ffffff;
+            text-align: center;
+            padding: 20px;
+        }
+
+        header h1 { margin: 0; }
+        header p  { margin: 6px 0 0; }
+
+        /* Barra de navegación */
+        nav {
+            background: #163b68;
+            text-align: center;
+            padding: 10px;
+        }
+
+        /* Cada enlace de la barra */
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            padding: 8px 14px;
+            margin: 2px;
+            display: inline-block;
+            border-radius: 6px;
+        }
+
+        /* Enlace al pasar el mouse */
+        nav a:hover { background: #f9a825; color: #1d2430; }
+
+        /* Contenedor de cada conversión: imagen, formulario y fórmula en fila */
+        .conversion {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            max-width: 900px;
+            margin: 24px auto;
+            padding: 20px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Imagen y su pie de foto */
+        figure { margin: 0; text-align: center; }
+        figcaption { font-weight: bold; margin-top: 8px; }
+
+        /* Recuadro del formulario */
+        fieldset {
+            border: 2px solid #1d4e89;
+            border-radius: 10px;
+            padding: 16px 20px;
+            text-align: center;
+        }
+
+        legend { font-weight: bold; color: #1d4e89; padding: 0 6px; }
+
+        /* Cajas de número */
+        input {
+            width: 160px;
+            padding: 8px;
+            margin: 6px 0;
+            border: 1px solid #b8c2d0;
+            border-radius: 6px;
+            font-size: 16px;
+            text-align: center;
+        }
+
+        /* Caja del resultado (solo lectura) */
+        input[readonly] { background: #eef3fa; font-weight: bold; }
+
+        /* Botones */
+        button {
+            padding: 8px 18px;
+            margin: 6px 4px;
+            border: none;
+            border-radius: 6px;
+            background: #1d4e89;
+            color: #ffffff;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button:hover { background: #f9a825; color: #1d2430; }
+
+        /* Botón Limpiar con otro color */
+        button.limpiar { background: #8a94a3; }
+
+        /* Recuadro con la fórmula */
+        aside {
+            max-width: 240px;
+            background: #fff8e1;
+            border-left: 4px solid #f9a825;
+            padding: 12px;
+            border-radius: 6px;
+        }
+
+        aside strong { display: block; margin-top: 6px; font-size: 18px; }
+
+        /* Botón para volver al inicio */
+        #ir-inicio { text-align: center; margin: 20px; }
+
+        #ir-inicio a {
+            display: inline-block;
+            background: #1d4e89;
+            border-radius: 50%;
+            padding: 10px;
+        }
+
+        /* Pie de página */
+        footer {
+            background: #1d2430;
+            color: #ffffff;
+            text-align: center;
+            padding: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===================== INICIO ===================== -->
+    <section id="inicio">
+
+        <!-- Encabezado de la página -->
+        <header>
+            <h1>Conversor de Unidades</h1>
+            <p>Escribe un valor y pulsa Convertir</p>
+        </header>
+
+        <!-- Barra de navegación: cada enlace baja a su sección -->
+        <nav>
+            <a href="#temperatura">Temperatura</a>
+            <a href="#peso">Peso</a>
+            <a href="#distancia">Distancia</a>
+            <a href="#volumen">Volumen</a>
+        </nav>
+
+    </section>
+
+    <!-- Contenedor de todas las conversiones -->
+    <div id="todas-las-conversiones">
+
+        <!-- ===================== TEMPERATURA ===================== -->
+        <section id="temperatura">
+            <div class="conversion">
+
+                <!-- figure agrupa la imagen con su descripción -->
+                <figure>
+                    <!-- Imagen dibujada con SVG (no necesita internet ni archivos) -->
+                    <svg width="120" height="160" viewBox="0 0 60 80" role="img" aria-label="Termómetro">
+                        <rect x="24" y="6" width="12" height="52" rx="6" fill="#dfe6ee" stroke="#1d4e89" stroke-width="2"/>
+                        <rect x="27" y="26" width="6" height="34" fill="#d32f2f"/>
+                        <circle cx="30" cy="64" r="11" fill="#d32f2f" stroke="#1d4e89" stroke-width="2"/>
+                    </svg>
+                    <!-- Pie de la imagen -->
+                    <figcaption>Celsius a Fahrenheit</figcaption>
+                </figure>
+
+                <!-- article contiene el formulario de la conversión -->
+                <article>
+                    <!-- fieldset dibuja un recuadro y legend su título -->
+                    <fieldset>
+                        <legend>Temperatura</legend>
+
+                        <!-- Etiqueta y caja del valor de entrada -->
+                        <label for="celsius">Celsius (°C)</label><br>
+                        <input type="number" id="celsius" placeholder="Ej. 25"><br>
+
+                        <!-- Botones: convertir y limpiar -->
+                        <button type="button" onclick="convertir('celsius', 'fahrenheit', c => c * 9 / 5 + 32)">Convertir</button>
+                        <button type="button" class="limpiar" onclick="limpiar('celsius', 'fahrenheit')">Limpiar</button><br>
+
+                        <!-- Caja del resultado (readonly: no se puede escribir) -->
+                        <input type="number" id="fahrenheit" readonly><br>
+                        <label for="fahrenheit">Fahrenheit (°F)</label>
+                    </fieldset>
+                </article>
+
+                <!-- aside muestra información extra: la fórmula -->
+                <aside>
+                    Para convertir Celsius a Fahrenheit, multiplica los grados por 9/5 y súmale 32:
+                    <strong>(°C × 9/5) + 32</strong>
+                </aside>
+
+            </div>
+        </section>
+
+        <!-- ===================== PESO ===================== -->
+        <section id="peso">
+            <div class="conversion">
+
+                <figure>
+                    <!-- Imagen SVG de una pesa -->
+                    <svg width="160" height="120" viewBox="0 0 80 60" role="img" aria-label="Pesa">
+                        <circle cx="40" cy="12" r="7" fill="none" stroke="#1d4e89" stroke-width="3"/>
+                        <path d="M18 20 H62 L72 54 H8 Z" fill="#455a64" stroke="#1d4e89" stroke-width="2"/>
+                        <text x="40" y="44" font-size="14" font-family="Arial" fill="#ffffff" text-anchor="middle">KG</text>
+                    </svg>
+                    <figcaption>Kilogramos a Libras</figcaption>
+                </figure>
+
+                <article>
+                    <fieldset>
+                        <legend>Peso</legend>
+
+                        <label for="kg">Kilogramos (kg)</label><br>
+                        <input type="number" id="kg" placeholder="Ej. 60"><br>
+
+                        <button type="button" onclick="convertir('kg', 'libras', kg => kg * 2.205)">Convertir</button>
+                        <button type="button" class="limpiar" onclick="limpiar('kg', 'libras')">Limpiar</button><br>
+
+                        <input type="number" id="libras" readonly><br>
+                        <label for="libras">Libras (lb)</label>
+                    </fieldset>
+                </article>
+
+                <aside>
+                    Para convertir kilogramos a libras, multiplica los kilogramos por 2.205:
+                    <strong>kg × 2.205</strong>
+                </aside>
+
+            </div>
+        </section>
+
+        <!-- ===================== DISTANCIA ===================== -->
+        <section id="distancia">
+            <div class="conversion">
+
+                <figure>
+                    <!-- Imagen SVG de un velocímetro -->
+                    <svg width="160" height="110" viewBox="0 0 80 55" role="img" aria-label="Velocímetro">
+                        <path d="M8 48 A32 32 0 0 1 72 48" fill="none" stroke="#1d4e89" stroke-width="6" stroke-linecap="round"/>
+                        <line x1="40" y1="48" x2="58" y2="26" stroke="#d32f2f" stroke-width="4" stroke-linecap="round"/>
+                        <circle cx="40" cy="48" r="5" fill="#1d2430"/>
+                    </svg>
+                    <figcaption>Kilómetros a Millas</figcaption>
+                </figure>
+
+                <article>
+                    <fieldset>
+                        <legend>Distancia</legend>
+
+                        <label for="km">Kilómetros (km)</label><br>
+                        <input type="number" id="km" placeholder="Ej. 560"><br>
+
+                        <button type="button" onclick="convertir('km', 'millas', km => km / 1.609)">Convertir</button>
+                        <button type="button" class="limpiar" onclick="limpiar('km', 'millas')">Limpiar</button><br>
+
+                        <input type="number" id="millas" readonly><br>
+                        <label for="millas">Millas (mi)</label>
+                    </fieldset>
+                </article>
+
+                <aside>
+                    Para convertir kilómetros a millas, divide los kilómetros entre 1.609:
+                    <strong>km ÷ 1.609</strong>
+                </aside>
+
+            </div>
+        </section>
+
+        <!-- ===================== VOLUMEN (sección nueva) ===================== -->
+        <section id="volumen">
+            <div class="conversion">
+
+                <figure>
+                    <!-- Imagen SVG de una botella -->
+                    <svg width="100" height="160" viewBox="0 0 50 80" role="img" aria-label="Botella">
+                        <rect x="19" y="4" width="12" height="8" fill="#1d4e89"/>
+                        <path d="M19 12 H31 V20 L40 30 V74 H10 V30 L19 20 Z" fill="#dfe6ee" stroke="#1d4e89" stroke-width="2"/>
+                        <rect x="11" y="44" width="28" height="29" fill="#4fc3f7"/>
+                    </svg>
+                    <figcaption>Litros a Galones</figcaption>
+                </figure>
+
+                <article>
+                    <fieldset>
+                        <legend>Volumen</legend>
+
+                        <label for="litros">Litros (L)</label><br>
+                        <input type="number" id="litros" placeholder="Ej. 20"><br>
+
+                        <button type="button" onclick="convertir('litros', 'galones', l => l / 3.785)">Convertir</button>
+                        <button type="button" class="limpiar" onclick="limpiar('litros', 'galones')">Limpiar</button><br>
+
+                        <input type="number" id="galones" readonly><br>
+                        <label for="galones">Galones (gal)</label>
+                    </fieldset>
+                </article>
+
+                <aside>
+                    Para convertir litros a galones, divide los litros entre 3.785:
+                    <strong>L ÷ 3.785</strong>
+                </aside>
+
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ===================== BOTÓN IR AL INICIO ===================== -->
+    <div id="ir-inicio">
+        <!-- Enlace que sube a la sección con id="inicio" -->
+        <a href="#inicio" title="Ir al inicio">
+            <!-- Icono de casa dibujado con SVG -->
+            <svg width="32" height="32" viewBox="0 0 24 24" role="img" aria-label="Ir al inicio">
+                <path d="M3 11 L12 3 L21 11 V21 H15 V15 H9 V21 H3 Z" fill="#ffffff"/>
+            </svg>
+        </a>
+    </div>
+
+    <!-- ===================== PIE DE PÁGINA ===================== -->
+    <footer>
+        <p>Conversor de Unidades · Laboratorio de HTML5 · Noe Yupanqui</p>
+    </footer>
+
+    <!-- ===================== JAVASCRIPT ===================== -->
+    <script>
+        // Lee el número de la caja "entrada", aplica la fórmula y
+        // escribe el resultado (con 2 decimales) en la caja "salida"
+        function convertir(entrada, salida, formula) {
+            var texto = document.getElementById(entrada).value;
+            if (texto === "") {
+                alertaCampoVacio(entrada);
+                return;
+            }
+            var resultado = formula(Number(texto));
+            document.getElementById(salida).value = resultado.toFixed(2);
+        }
+
+        // Borra las dos cajas de una conversión
+        function limpiar(entrada, salida) {
+            document.getElementById(entrada).value = "";
+            document.getElementById(salida).value = "";
+            document.getElementById(entrada).focus();
+        }
+
+        // Si la caja está vacía, la marca en rojo un momento y pone el cursor en ella
+        function alertaCampoVacio(id) {
+            var caja = document.getElementById(id);
+            caja.style.borderColor = "#d32f2f";
+            caja.focus();
+            setTimeout(function () { caja.style.borderColor = ""; }, 1200);
+        }
+
+        // Permite convertir pulsando la tecla Enter dentro de una caja
+        document.querySelectorAll("input:not([readonly])").forEach(function (caja) {
+            caja.addEventListener("keydown", function (e) {
+                if (e.key === "Enter") {
+                    caja.parentElement.querySelector("button").click();
+                }
+            });
+        });
+    </script>
+
+<a href="../index.html" class="dw-back" style="position:fixed;right:16px;bottom:16px;z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#060a12;color:#22d3ee;border:1px solid rgba(34,211,238,.45);font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.35)">← Semana 9 · Portafolio</a>
+</body>
+
+</html>

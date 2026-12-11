@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tooltips y alertas - Semana 11</title>
+    <link rel="stylesheet" href="../assets/demo.css">
+    <style>
+        .tips { display: flex; flex-wrap: wrap; gap: 1.2rem; justify-content: center; padding: 3rem 0 2rem; }
+
+        /* El texto del tooltip sale del atributo data-tip, solo con CSS */
+        .tip { position: relative; }
+
+        .tip::after {
+            content: attr(data-tip);
+            position: absolute;
+            left: 50%;
+            bottom: calc(100% + 10px);
+            transform: translate(-50%, 4px);
+            width: max-content;
+            max-width: 220px;
+            padding: 0.45rem 0.7rem;
+            border-radius: 6px;
+            background: #f1f5f9;
+            color: #0f172a;
+            font-size: 0.82rem;
+            font-weight: 500;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+
+        .tip::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: calc(100% + 4px);
+            transform: translateX(-50%);
+            border: 6px solid transparent;
+            border-top-color: #f1f5f9;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .tip.bottom::after { bottom: auto; top: calc(100% + 10px); transform: translate(-50%, -4px); }
+        .tip.bottom::before { bottom: auto; top: calc(100% + 4px); border-top-color: transparent; border-bottom-color: #f1f5f9; }
+
+        .tip:hover::after, .tip:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
+        .tip:hover::before, .tip:focus-visible::before { opacity: 1; }
+
+        .alert { display: flex; align-items: flex-start; gap: 0.8rem; padding: 0.9rem 1rem; border-radius: 10px; border-left: 4px solid; margin-bottom: 0.8rem; transition: opacity 0.3s; }
+        .alert p { flex: 1; }
+        .alert button { background: none; border: none; color: inherit; font-size: 1.3rem; line-height: 1; opacity: 0.7; }
+        .alert button:hover { opacity: 1; }
+        .alert.info { background: rgba(34, 211, 238, 0.1); border-color: var(--accent); }
+        .alert.ok { background: rgba(52, 211, 153, 0.1); border-color: var(--ok); }
+        .alert.error { background: rgba(248, 113, 113, 0.1); border-color: var(--danger); }
+
+        .snackbar {
+            position: fixed;
+            left: 50%;
+            bottom: 1.5rem;
+            transform: translate(-50%, 150%);
+            padding: 0.8rem 1.3rem;
+            border-radius: 8px;
+            background: #f1f5f9;
+            color: #0f172a;
+            font-weight: 500;
+            transition: transform 0.3s;
+        }
+
+        .snackbar.show { transform: translate(-50%, 0); }
+    </style>
+</head>
+<body>
+    <div class="demo-bar">
+        <a href="./">← Semana 11 · Imágenes y componentes</a>
+        <span>Basado en W3Schools How To: Tooltips, Alerts y Snackbar</span>
+    </div>
+
+    <main class="demo">
+        <h1>Tooltips, alertas y avisos</h1>
+        <p class="intro">Pequeños mensajes de ayuda y de estado. Pasa el ratón o usa Tab sobre los botones.</p>
+
+        <section class="stage">
+            <h2>Tooltips (solo CSS)</h2>
+            <div class="tips">
+                <button class="btn tip" type="button" data-tip="Guarda los cambios del formulario">Guardar</button>
+                <button class="btn btn-outline tip bottom" type="button" data-tip="Este aparece abajo">Tooltip inferior</button>
+                <button class="btn btn-outline tip" type="button" data-tip="Atajo: Ctrl + P">Imprimir</button>
+            </div>
+            <p class="how">El texto se toma con <code>content: attr(data-tip)</code> y aparece también con el foco del teclado (<code>:focus-visible</code>).</p>
+        </section>
+
+        <section class="stage">
+            <h2>Alertas que se pueden cerrar</h2>
+            <div class="alert info" role="status"><p><strong>Información:</strong> tu sesión caduca en 10 minutos.</p><button type="button" aria-label="Cerrar alerta">&times;</button></div>
+            <div class="alert ok" role="status"><p><strong>Listo:</strong> los datos se guardaron correctamente.</p><button type="button" aria-label="Cerrar alerta">&times;</button></div>
+            <div class="alert error" role="alert"><p><strong>Error:</strong> no se pudo conectar con el servidor.</p><button type="button" aria-label="Cerrar alerta">&times;</button></div>
+        </section>
+
+        <section class="stage">
+            <h2>Snackbar</h2>
+            <button class="btn" type="button" id="show-snackbar">Mostrar aviso</button>
+        </section>
+    </main>
+
+    <div class="snackbar" id="snackbar" role="status" aria-live="polite"></div>
+
+    <script>
+        document.querySelectorAll('.alert button').forEach((button) => {
+            button.addEventListener('click', () => {
+                const alert = button.parentElement;
+                alert.style.opacity = '0';
+                setTimeout(() => alert.remove(), 300);
+            });
+        });
+
+        let hideTimer;
+        document.getElementById('show-snackbar').addEventListener('click', () => {
+            const snackbar = document.getElementById('snackbar');
+            snackbar.textContent = 'Mensaje enviado · ' + new Date().toLocaleTimeString('es-PE');
+            snackbar.classList.add('show');
+            clearTimeout(hideTimer);
+            hideTimer = setTimeout(() => snackbar.classList.remove('show'), 3000);
+        });
+    </script>
+</body>
+</html>

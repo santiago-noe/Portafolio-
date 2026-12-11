@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuenta regresiva y reloj - Semana 12</title>
+    <link rel="stylesheet" href="../assets/demo.css">
+    <style>
+        .units { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.8rem; max-width: 520px; }
+        .unit { background: var(--surface-2); border-radius: 12px; padding: 1rem 0.5rem; text-align: center; }
+        .unit strong { display: block; font-size: clamp(1.8rem, 6vw, 2.6rem); font-variant-numeric: tabular-nums; color: var(--accent); }
+        .unit span { color: var(--muted); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.06em; }
+
+        .controls { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; margin: 1rem 0; }
+        .controls input { padding: 0.55rem 0.8rem; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font: inherit; color-scheme: dark; }
+
+        .clock { font-size: clamp(2.2rem, 8vw, 3.5rem); font-weight: 700; font-variant-numeric: tabular-nums; }
+        .date { color: var(--muted); text-transform: capitalize; }
+        #done { color: var(--ok); font-weight: 600; margin-top: 0.8rem; }
+    </style>
+</head>
+<body>
+    <div class="demo-bar">
+        <a href="./">← Semana 12 · JavaScript y formularios</a>
+        <span>Basado en W3Schools How To: Countdown Timer y JS Clock</span>
+    </div>
+
+    <main class="demo">
+        <h1>Cuenta regresiva y reloj</h1>
+        <p class="intro">Trabajo con fechas en JavaScript: <code>Date</code>, <code>setInterval</code> y formato local con <code>toLocaleString</code>.</p>
+
+        <section class="stage">
+            <h2>Cuenta regresiva</h2>
+            <div class="controls">
+                <label for="target">Fecha objetivo:</label>
+                <input type="datetime-local" id="target">
+            </div>
+            <div class="units" aria-live="off">
+                <div class="unit"><strong id="days">0</strong><span>días</span></div>
+                <div class="unit"><strong id="hours">00</strong><span>horas</span></div>
+                <div class="unit"><strong id="minutes">00</strong><span>min</span></div>
+                <div class="unit"><strong id="seconds">00</strong><span>seg</span></div>
+            </div>
+            <p id="done" role="status"></p>
+            <p class="how">Por defecto cuenta hasta el próximo Año Nuevo. Cambia la fecha para probar otra.</p>
+        </section>
+
+        <section class="stage">
+            <h2>Reloj en tiempo real (hora de Lima)</h2>
+            <div class="clock" id="clock">--:--:--</div>
+            <p class="date" id="date"></p>
+        </section>
+    </main>
+
+    <script>
+        const input = document.getElementById('target');
+        const pad = (n) => String(n).padStart(2, '0');
+
+        // Valor inicial: 1 de enero del próximo año a las 00:00
+        const nextYear = new Date().getFullYear() + 1;
+        input.value = nextYear + '-01-01T00:00';
+
+        function tick() {
+            const diff = new Date(input.value) - new Date();
+            const done = document.getElementById('done');
+
+            if (isNaN(diff) || diff <= 0) {
+                ['days', 'hours', 'minutes', 'seconds'].forEach((id) => { document.getElementById(id).textContent = id === 'days' ? '0' : '00'; });
+                done.textContent = isNaN(diff) ? 'Elige una fecha.' : '¡Llegó la fecha!';
+            } else {
+                const s = Math.floor(diff / 1000);
+                document.getElementById('days').textContent = Math.floor(s / 86400);
+                document.getElementById('hours').textContent = pad(Math.floor((s % 86400) / 3600));
+                document.getElementById('minutes').textContent = pad(Math.floor((s % 3600) / 60));
+                document.getElementById('seconds').textContent = pad(s % 60);
+                done.textContent = '';
+            }
+
+            const now = new Date();
+            document.getElementById('clock').textContent = now.toLocaleTimeString('es-PE', { timeZone: 'America/Lima', hour12: false });
+            document.getElementById('date').textContent = now.toLocaleDateString('es-PE', { timeZone: 'America/Lima', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+        }
+
+        input.addEventListener('input', tick);
+        tick();
+        setInterval(tick, 1000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,275 @@
+:root {
+    color-scheme: dark;
+    --background: #0a0e14;
+    --surface: #111a24;
+    --surface-highlight: #152431;
+    --accent: #00e8fc;
+    --text: #f4f8fb;
+    --muted: #a7b3bf;
+    --border: rgba(0, 232, 252, 0.2);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-width: 320px;
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.65;
+}
+
+a {
+    color: var(--accent);
+}
+
+.site-header {
+    display: flex;
+    min-height: 68px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 0.8rem max(1.25rem, calc((100% - 1080px) / 2));
+    border-bottom: 1px solid var(--border);
+    background: rgba(10, 14, 20, 0.96);
+}
+
+.brand {
+    color: var(--text);
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.brand span,
+.eyebrow {
+    color: var(--accent);
+}
+
+.site-header nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+}
+
+.site-header nav a {
+    color: var(--muted);
+    font-size: 0.95rem;
+    text-decoration: none;
+}
+
+.site-header nav a:hover,
+.site-header nav a:focus-visible {
+    color: var(--accent);
+}
+
+.page-layout {
+    display: grid;
+    width: min(1080px, calc(100% - 2.5rem));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin: 3rem auto;
+}
+
+.page-layout > section,
+.portrait-card {
+    min-width: 0;
+    margin: 0;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--surface);
+}
+
+.intro-card {
+    grid-column: span 2;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    align-content: center;
+    background: linear-gradient(135deg, var(--surface-highlight), var(--surface));
+}
+
+.eyebrow {
+    margin: 0 0 0.5rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+    margin-top: 0;
+}
+
+h1 {
+    margin-bottom: 0.4rem;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.1;
+}
+
+h2 {
+    margin-bottom: 0.75rem;
+    font-size: clamp(1.35rem, 3vw, 1.8rem);
+    line-height: 1.2;
+}
+
+.student-code {
+    color: var(--muted);
+}
+
+.student-code strong {
+    color: var(--accent);
+}
+
+.intro-copy {
+    max-width: 58ch;
+    margin: 1.5rem 0;
+    color: var(--muted);
+}
+
+.contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.portrait-card {
+    display: grid;
+    min-height: 320px;
+    grid-template-rows: 1fr auto;
+    overflow: hidden;
+    background: var(--surface-highlight);
+}
+
+.portrait-card img {
+    width: 100%;
+    height: 100%;
+    min-height: 260px;
+    object-fit: cover;
+    object-position: center 30%;
+}
+
+.portrait-card figcaption {
+    padding: 0.8rem 1rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.about-card,
+.skills-card,
+.contact-card {
+    padding: 1.5rem;
+}
+
+.about-card {
+    grid-column: span 2;
+}
+
+.about-card > p:not(.eyebrow),
+.contact-card > p:not(.eyebrow) {
+    color: var(--muted);
+}
+
+.skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.skill-list li {
+    padding: 0.4rem 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--text);
+    font-size: 0.9rem;
+}
+
+.contact-card {
+    display: flex;
+    grid-column: 1 / -1;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+}
+
+.contact-card .eyebrow,
+.contact-card h2,
+.contact-card > p {
+    flex-basis: 100%;
+    margin-bottom: 0;
+}
+
+.contact-card a {
+    overflow-wrap: anywhere;
+}
+
+.site-footer {
+    padding: 1.25rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    text-align: center;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+@media (max-width: 700px) {
+    .site-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: 1rem 1.25rem;
+    }
+
+    .site-header nav {
+        gap: 0.75rem 1rem;
+    }
+
+    .page-layout {
+        width: min(100% - 2rem, 540px);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin: 1.5rem auto;
+    }
+
+    .intro-card,
+    .about-card {
+        grid-column: 1 / -1;
+    }
+
+    .portrait-card {
+        min-height: 280px;
+    }
+
+    .skills-card {
+        align-content: center;
+    }
+}
+
+@media (max-width: 460px) {
+    .page-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .portrait-card,
+    .skills-card,
+    .contact-card {
+        grid-column: 1;
+    }
+
+    .portrait-card img {
+        max-height: 380px;
+    }
+}

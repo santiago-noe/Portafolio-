@@ -1,0 +1,331 @@
+/* style.css - Estilos de la página personal de Noe */
+
+/* ===== 1. VARIABLES CSS: cambia aquí los colores de toda la página ===== */
+:root {
+  --color-principal: #6c3ce1;   /* morado */
+  --color-secundario: #ff7eb6;  /* rosado */
+  --color-texto: #2d2d3a;
+  --color-fondo: #f6f4fb;
+  --color-tarjeta: #ffffff;
+  --sombra: 0 6px 20px rgba(0, 0, 0, 0.08);
+  --radio: 14px;
+}
+
+/* ===== 2. ESTILOS GENERALES ===== */
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+  line-height: 1.6;
+}
+
+a { color: var(--color-principal); }
+
+/* ===== 3. ENCABEZADO Y MENÚ ===== */
+header {
+  background: linear-gradient(135deg, var(--color-principal), var(--color-secundario));
+  color: #ffffff;
+  text-align: center;
+  padding: 50px 20px 0;
+}
+
+header h1 {
+  margin: 0 0 8px;
+  font-size: 2.3rem;
+}
+
+header p { margin: 0 0 25px; }
+
+nav {
+  background-color: rgba(0, 0, 0, 0.2);
+  padding: 12px;
+  margin: 0 -20px;
+}
+
+nav a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 6px 12px;
+  border-radius: 20px;
+  transition: background-color 0.3s;
+}
+
+nav a:hover,
+nav a:focus {
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+/* ===== 4. CONTENIDO PRINCIPAL ===== */
+main {
+  max-width: 950px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+section {
+  background-color: var(--color-tarjeta);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 25px 30px;
+  margin-bottom: 25px;
+}
+
+h2 {
+  color: var(--color-principal);
+  margin-top: 0;
+  border-bottom: 3px solid var(--color-secundario);
+  display: inline-block;
+  padding-bottom: 4px;
+}
+
+h3 { color: var(--color-principal); }
+
+/* ===== 5. SOBRE MÍ ===== */
+figure {
+  float: right;
+  margin: 0 0 15px 20px;
+  text-align: center;
+}
+
+figure img {
+  border-radius: 50%;
+  border: 5px solid var(--color-secundario);
+  object-fit: cover;
+  background-color: #eee;
+}
+
+figcaption {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+blockquote {
+  border-left: 5px solid var(--color-principal);
+  background-color: var(--color-fondo);
+  margin: 20px 0 0;
+  padding: 12px 18px;
+  font-style: italic;
+  border-radius: 0 8px 8px 0;
+  clear: both;
+}
+
+/* ===== 6. TABLA DE HABILIDADES ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 15px;
+}
+
+caption {
+  font-weight: bold;
+  margin-bottom: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: var(--color-principal);
+  color: #ffffff;
+  text-align: left;
+}
+
+th, td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e3e0ee;
+}
+
+tbody tr:nth-child(even) { background-color: var(--color-fondo); }
+
+tbody tr:hover { background-color: #ece6ff; }
+
+/* ===== 7. PROYECTOS (tarjetas en cuadrícula) ===== */
+#proyectos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 18px;
+}
+
+#proyectos h2,
+#proyectos details {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+article {
+  border-left: 5px solid var(--color-secundario);
+  background-color: var(--color-fondo);
+  padding: 15px 18px;
+  border-radius: 10px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#proyectos article:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--sombra);
+}
+
+article h3 { margin-top: 0; }
+
+details {
+  background-color: var(--color-fondo);
+  padding: 12px 18px;
+  border-radius: 10px;
+  width: 100%;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: bold;
+  color: var(--color-principal);
+}
+
+/* ===== 8. CONTACTO Y FORMULARIO ===== */
+address {
+  font-style: normal;
+  margin-bottom: 15px;
+}
+
+fieldset {
+  border: 2px solid var(--color-secundario);
+  border-radius: var(--radio);
+  padding: 20px;
+}
+
+legend {
+  color: var(--color-principal);
+  font-weight: bold;
+  padding: 0 8px;
+}
+
+label { font-weight: bold; }
+
+input, select, textarea {
+  width: 100%;
+  max-width: 450px;
+  padding: 10px;
+  border: 1px solid #cfc8e6;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1rem;
+  margin-top: 4px;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--color-principal);
+  box-shadow: 0 0 0 3px rgba(108, 60, 225, 0.25);
+}
+
+button {
+  background-color: var(--color-principal);
+  color: #ffffff;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 25px;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-right: 8px;
+  transition: background-color 0.3s;
+}
+
+button:hover { background-color: var(--color-secundario); }
+
+button[type="reset"] {
+  background-color: #999;
+}
+
+/* ===== 9. PIE DE PÁGINA ===== */
+footer {
+  background-color: var(--color-texto);
+  color: #ffffff;
+  text-align: center;
+  padding: 20px;
+}
+
+footer p { margin: 5px 0; }
+
+footer a { color: var(--color-secundario); }
+
+/* ===== 10. ESTILOS PARA JAVASCRIPT ===== */
+/* Modo oscuro: JS agrega la clase "oscuro" al body y cambian las variables */
+body.oscuro {
+  --color-texto: #e8e6f0;
+  --color-fondo: #1b1a24;
+  --color-tarjeta: #272536;
+}
+body.oscuro figcaption { color: #bbb; }
+body.oscuro tbody tr:hover { background-color: #3a3550; }
+body.oscuro input, body.oscuro select, body.oscuro textarea {
+  background-color: #1b1a24;
+  color: var(--color-texto);
+  border-color: #4a4560;
+}
+body.oscuro footer { background-color: #0f0e15; }
+
+#btn-tema {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  z-index: 10;
+  border-radius: 50%;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  font-size: 1.3rem;
+  margin: 0;
+}
+
+#saludo { font-size: 1.1rem; margin-bottom: 4px; opacity: 0.95; }
+
+#escribiendo {
+  border-right: 2px solid #fff;
+  padding-right: 4px;
+  animation: parpadeo 0.8s infinite;
+}
+@keyframes parpadeo { 50% { border-color: transparent; } }
+
+nav a.activo { background-color: rgba(255, 255, 255, 0.35); }
+
+#contador { font-size: 0.85rem; color: #888; }
+
+.mensaje-form {
+  padding: 12px 15px;
+  border-radius: 8px;
+  margin-top: 15px;
+  font-weight: bold;
+  display: none;
+}
+.mensaje-form.ok { display: block; background-color: #e3f7e8; color: #1d6b33; }
+.mensaje-form.error { display: block; background-color: #fdeaea; color: #9b1c1c; }
+
+#btn-arriba {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  font-size: 1.3rem;
+  margin: 0;
+  display: none;
+  box-shadow: var(--sombra);
+}
+#btn-arriba.visible { display: block; }
+
+/* Animación de aparición al hacer scroll */
+.oculto-scroll { opacity: 0; transform: translateY(30px); }
+.aparece { opacity: 1; transform: none; transition: opacity 0.7s, transform 0.7s; }
+
+/* ===== 11. DISEÑO RESPONSIVO (celulares) ===== */
+@media (max-width: 600px) {
+  header h1 { font-size: 1.7rem; }
+  nav a { display: inline-block; margin: 3px 0; }
+  figure { float: none; margin: 0 auto 15px; }
+  section { padding: 20px; }
+}

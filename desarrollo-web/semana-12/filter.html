@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Búsqueda y filtros - Semana 12</title>
+    <link rel="stylesheet" href="../assets/demo.css">
+    <style>
+        .toolbar { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 1rem; }
+        .toolbar input, .toolbar select { padding: 0.6rem 0.9rem; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font: inherit; }
+        .toolbar input { flex: 1; min-width: 200px; }
+
+        table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
+        th, td { text-align: left; padding: 0.65rem 0.8rem; border-bottom: 1px solid var(--border); }
+        th button { background: none; border: none; color: var(--accent); font-weight: 700; padding: 0; }
+        th button::after { content: ' ↕'; color: var(--muted); font-weight: 400; }
+        th[aria-sort="ascending"] button::after { content: ' ↑'; color: var(--accent); }
+        th[aria-sort="descending"] button::after { content: ' ↓'; color: var(--accent); }
+        tbody tr:hover { background: rgba(255, 255, 255, 0.03); }
+        mark { background: rgba(34, 211, 238, 0.3); color: inherit; border-radius: 3px; }
+
+        .table-wrap { overflow-x: auto; }
+        #status { color: var(--muted); font-size: 0.88rem; margin-top: 0.7rem; }
+    </style>
+</head>
+<body>
+    <div class="demo-bar">
+        <a href="./">← Semana 12 · JavaScript y formularios</a>
+        <span>Basado en W3Schools How To: Filter List, Filter Table y Sort Table</span>
+    </div>
+
+    <main class="demo">
+        <h1>Búsqueda, filtros y orden</h1>
+        <p class="intro">Escribe para buscar, filtra por categoría y pulsa los encabezados para ordenar la tabla.</p>
+
+        <section class="stage">
+            <h2>Demo: catálogo de la librería (semana 5)</h2>
+            <div class="toolbar">
+                <label for="search" class="sr-only">Buscar</label>
+                <input id="search" type="search" placeholder="Buscar por título o autor…">
+                <label for="category" class="sr-only">Categoría</label>
+                <select id="category">
+                    <option value="">Todas las categorías</option>
+                </select>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th data-key="title" aria-sort="none"><button type="button">Título</button></th>
+                            <th data-key="author" aria-sort="none"><button type="button">Autor</button></th>
+                            <th data-key="category" aria-sort="none"><button type="button">Categoría</button></th>
+                            <th data-key="price" aria-sort="none"><button type="button">Precio</button></th>
+                        </tr>
+                    </thead>
+                    <tbody id="rows"></tbody>
+                </table>
+            </div>
+            <p id="status" aria-live="polite"></p>
+            <p class="how">Los datos están en un arreglo de objetos; filtrar es <code>array.filter()</code>, ordenar es <code>array.sort()</code> con <code>localeCompare</code> para respetar las tildes.</p>
+        </section>
+    </main>
+
+    <script>
+        const books = [
+            { title: 'Los ríos profundos', author: 'José María Arguedas', category: 'Novela', price: 45 },
+            { title: 'La ciudad y los perros', author: 'Mario Vargas Llosa', category: 'Novela', price: 52 },
+            { title: 'Tradiciones peruanas', author: 'Ricardo Palma', category: 'Relatos', price: 38 },
+            { title: 'Los heraldos negros', author: 'César Vallejo', category: 'Poesía', price: 30 },
+            { title: 'El zorro de arriba y el zorro de abajo', author: 'José María Arguedas', category: 'Novela', price: 49 },
+            { title: 'Clean Code', author: 'Robert C. Martin', category: 'Programación', price: 120 },
+            { title: 'Eloquent JavaScript', author: 'Marijn Haverbeke', category: 'Programación', price: 95 },
+            { title: 'Trilce', author: 'César Vallejo', category: 'Poesía', price: 32 },
+        ];
+        let sortKey = null;
+        let sortDir = 1;
+
+        const select = document.getElementById('category');
+        [...new Set(books.map((b) => b.category))].sort().forEach((category) => select.add(new Option(category, category)));
+
+        // Resalta el texto buscado sin usar innerHTML
+        function highlight(cell, text, query) {
+            const i = query ? text.toLowerCase().indexOf(query) : -1;
+            if (i === -1) { cell.textContent = text; return; }
+            const mark = document.createElement('mark');
+            mark.textContent = text.slice(i, i + query.length);
+            cell.append(text.slice(0, i), mark, text.slice(i + query.length));
+        }
+
+        function render() {
+            const query = document.getElementById('search').value.trim().toLowerCase();
+            const category = select.value;
+            let result = books.filter((b) =>
+                (!category || b.category === category) &&
+                (b.title.toLowerCase().includes(query) || b.author.toLowerCase().includes(query)));
+
+            if (sortKey) {
+                result = [...result].sort((a, b) => sortDir * (sortKey === 'price'
+                    ? a.price - b.price
+                    : a[sortKey].localeCompare(b[sortKey], 'es')));
+            }
+
+            const tbody = document.getElementById('rows');
+            tbody.replaceChildren();
+            result.forEach((book) => {
+                const tr = tbody.insertRow();
+                highlight(tr.insertCell(), book.title, query);
+                highlight(tr.insertCell(), book.author, query);
+                tr.insertCell().textContent = book.category;
+                tr.insertCell().textContent = 'S/ ' + book.price.toFixed(2);
+            });
+
+            document.getElementById('status').textContent = result.length + ' de ' + books.length + ' libros';
+        }
+
+        document.querySelectorAll('th[data-key] button').forEach((button) => {
+            button.addEventListener('click', () => {
+                const th = button.parentElement;
+                sortDir = sortKey === th.dataset.key ? -sortDir : 1;
+                sortKey = th.dataset.key;
+                document.querySelectorAll('th[data-key]').forEach((other) => other.setAttribute('aria-sort', 'none'));
+                th.setAttribute('aria-sort', sortDir === 1 ? 'ascending' : 'descending');
+                render();
+            });
+        });
+
+        document.getElementById('search').addEventListener('input', render);
+        select.addEventListener('change', render);
+        render();
+    </script>
+</body>
+</html>

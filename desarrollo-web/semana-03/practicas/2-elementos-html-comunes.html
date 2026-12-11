@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<!-- PRÁCTICA 2: Elementos HTML comunes (todos los ejemplos de la lectura en una sola página) -->
+<html lang="es">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <!-- Título de la pestaña del navegador -->
+  <title>Título de ejemplo de la página</title>
+</head>
+<body>
+  <!-- Encabezados de página -->
+  <h1 id="top">Encabezado más importante (y más grande)</h1>
+
+  <!-- Añadir texto -->
+  <p>Este es un texto. El contenido de este párrafo puede ser tan corto o tan largo como haga falta.</p>
+
+  <h6>Encabezado menos importante (y más pequeño)</h6>
+  <p>Este es otro párrafo de texto.</p>
+
+  <!-- Uso de saltos de línea -->
+  <p>Este es un texto que hay que dividir <br>aquí, <br>aquí y <br>aquí.</p>
+
+  <!-- Añadir enlaces a otras páginas -->
+  <a href="https://www.ibm.com">IBM</a><br>
+  <a href="https://www.ibm.com" target="_blank">IBM (se abre en una pestaña nueva)</a><br>
+  <a href="#section">Ir a la sección</a>
+
+  <!-- Crear una lista -->
+  <!-- Lista desordenada -->
+  <ul>
+    <li>Esto es una viñeta</li>
+    <li>Los elementos de esta lista no tienen un orden particular</li>
+    <li>Cada elemento aparece con una viñeta en lugar de un número</li>
+  </ul>
+
+  <!-- Lista ordenada -->
+  <ol>
+    <li>Esta es una lista ordenada</li>
+    <li>Los elementos de esta lista tienen un orden</li>
+    <li>Cada elemento se numera empezando desde 1</li>
+    <li>Este es el cuarto punto de la lista</li>
+  </ol>
+
+  <!-- Añadir una tabla -->
+  <table border="1">
+    <tr>
+      <th>Encabezado 1</th>
+      <th>Encabezado 2</th>
+      <th>Encabezado 3</th>
+    </tr>
+    <tr>
+      <td>E1 - Dato 1</td>
+      <td>E2 - Dato 1</td>
+      <td>E3 - Dato 1</td>
+    </tr>
+    <tr>
+      <td>E1 - Dato 2</td>
+      <td>E2 - Dato 2</td>
+      <td>E3 - Dato 2</td>
+    </tr>
+    <tr>
+      <td>E1 - Dato 3</td>
+      <td>E2 - Dato 3</td>
+      <td>E3 - Dato 3</td>
+    </tr>
+  </table>
+
+  <!-- Añadir una imagen -->
+  <!-- Imagen externa -->
+  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/IBM_logo.svg/440px-IBM_logo.svg.png" alt="Logo de IBM" width="300" height="300">
+  <!-- Imagen local (solo funciona si tienes la carpeta images con el archivo) -->
+  <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg" alt="Logo de IBM" width="300">
+
+  <!-- Sección a la que apunta el enlace "Ir a la sección" -->
+  <h1 id="section">Sección</h1>
+  <a href="#">Volver arriba</a><br>
+  <a href="#top">Volver arriba</a>
+<a href="../index.html" class="dw-back" style="position:fixed;right:16px;bottom:16px;z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#060a12;color:#22d3ee;border:1px solid rgba(34,211,238,.45);font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.35)">← Semana 3 · Portafolio</a>
+</body>
+</html>

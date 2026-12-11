@@ -1,0 +1,98 @@
+<!-- Indica que el documento es HTML5 -->
+<!doctype html>
+
+<!-- Abre el documento -->
+<html lang="es">
+  <!-- Metadatos de la página: título, autor y hoja de estilos -->
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Permite mostrar tildes y la ñ correctamente -->
+    <meta charset="UTF-8">
+    <!-- Texto que aparece en la pestaña del navegador -->
+    <title>Mapa del sitio</title>
+    <!-- Nombre del autor -->
+    <meta name="author" content="John Doe">
+    <!-- Ruta del archivo con las reglas CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Estilo del botón para volver al menú -->
+    <style>
+      .volver { display: inline-block; padding: 8px 14px; background: #1d2430; color: #ffffff; text-decoration: none; border-radius: 6px; margin-bottom: 12px; }
+      .volver:hover { background: #c62828; }
+    </style>
+  </head>
+
+  <!-- Todo lo que se ve en la página -->
+  <body>
+    <!-- Botón para regresar al menú principal de ejercicios -->
+    <a href="index.html" class="volver">&larr; Volver al menú</a>
+
+    <!-- Primer título de primer nivel -->
+    <h1>Mapa del sitio</h1>
+
+    <!-- Tabla de dos columnas con bordes -->
+    <table border="1">
+      <!-- Fila de encabezados -->
+      <tr>
+        <th>Sección</th>
+        <th>URL</th>
+      </tr>
+      <!-- Fila Home -->
+      <tr>
+        <!-- Celda con el nombre de la sección -->
+        <td>Home</td>
+        <!-- Celda con un enlace; target="_blank" lo abre en una pestaña nueva -->
+        <td><a href="http://www.mipagina.com/home" target="_blank" rel="noopener">http://www.mipagina.com/home</a></td>
+      </tr>
+      <!-- Fila Blog -->
+      <tr>
+        <td>Blog</td>
+        <td><a href="http://www.mipagina.com/blog" target="_blank" rel="noopener">http://www.mipagina.com/blog</a></td>
+      </tr>
+      <!-- Fila Galería -->
+      <tr>
+        <td>Galería</td>
+        <td><a href="http://www.mipagina.com/galeria" target="_blank" rel="noopener">http://www.mipagina.com/galeria</a></td>
+      </tr>
+    </table>
+
+    <!-- Segundo título de primer nivel, después de la tabla -->
+    <h1>Búsqueda</h1>
+
+    <!-- Formulario de búsqueda -->
+    <form>
+      <!-- Bloque de palabras clave -->
+      <div>
+        <!-- Etiqueta del campo; for debe coincidir con el id de la caja -->
+        <label for="pclave">Palabras clave</label>
+        <!-- Caja de texto corto con id "pclave" -->
+        <input type="text" id="pclave" name="pclave">
+      </div>
+
+      <!-- Bloque de autor -->
+      <div>
+        <label for="autor">Autor</label>
+        <!-- Caja de texto corto con id "autor" -->
+        <input type="text" id="autor" name="autor">
+      </div>
+
+      <!-- Bloque de los dos botones -->
+      <div>
+        <!-- Botón que limpia los campos -->
+        <input type="reset" value="Restablecer">
+        <!-- Botón que envía la búsqueda -->
+        <input type="submit" value="Buscar">
+      </div>
+    </form>
+    <!-- www.mipagina.com es una dirección de ejemplo que no existe en internet.
+         Este script hace que cada enlace de la tabla abra su página en tu carpeta:
+         /home abre home.html, /blog abre blog.html y /galeria abre galeria.html -->
+    <script>
+      document.querySelectorAll('a[href^="http://www.mipagina.com/"]').forEach(function (a) {
+        var seccion = a.getAttribute("href").split("/").pop();
+        a.href = new URL(seccion + ".html", location.href).href;
+      });
+    </script>
+  <a href="../index.html" class="dw-back" style="position:fixed;right:16px;bottom:16px;z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#060a12;color:#22d3ee;border:1px solid rgba(34,211,238,.45);font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.35)">← Semana 4 · Portafolio</a>
+</body>
+<!-- Cierra el documento -->
+</html>

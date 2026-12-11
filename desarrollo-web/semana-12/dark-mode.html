@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modo oscuro y copiar al portapapeles - Semana 12</title>
+    <link rel="stylesheet" href="../assets/demo.css">
+    <style>
+        /* El tema se cambia redefiniendo las variables CSS en un atributo del <html> */
+        :root[data-theme="light"] {
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --surface-2: #e2e8f0;
+            --text: #0f172a;
+            --muted: #475569;
+            --accent: #0e7490;
+            --border: rgba(15, 23, 42, 0.12);
+        }
+
+        :root[data-theme="light"] .btn { color: #fff; }
+        :root[data-theme="light"] code { color: #0f172a; }
+        body { transition: background 0.3s, color 0.3s; }
+
+        .switch { display: inline-flex; align-items: center; gap: 0.8rem; cursor: pointer; font-weight: 600; }
+        .switch input { position: absolute; opacity: 0; }
+        .track { width: 54px; height: 30px; border-radius: 999px; background: var(--surface-2); position: relative; transition: background 0.3s; }
+        .track::after { content: '🌙'; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: var(--surface); display: grid; place-items: center; font-size: 0.8rem; transition: transform 0.3s; }
+        .switch input:checked + .track { background: var(--accent); }
+        .switch input:checked + .track::after { content: '☀️'; transform: translateX(24px); }
+        .switch input:focus-visible + .track { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+        .copy { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+        .copy input { flex: 1; min-width: 220px; padding: 0.6rem 0.9rem; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font: inherit; }
+        #copied { color: var(--ok); font-size: 0.9rem; margin-top: 0.5rem; min-height: 1.4em; }
+    </style>
+    <script>
+        // Se aplica antes de pintar la página para evitar un parpadeo de tema
+        document.documentElement.dataset.theme = localStorage.getItem('dw-theme')
+            || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    </script>
+</head>
+<body>
+    <div class="demo-bar">
+        <a href="./">← Semana 12 · JavaScript y formularios</a>
+        <span>Basado en W3Schools How To: Toggle Switch, Toggle Dark Mode y Copy to Clipboard</span>
+    </div>
+
+    <main class="demo">
+        <h1>Modo oscuro e interruptor</h1>
+        <p class="intro">Un interruptor hecho con un <code>checkbox</code> y CSS. El tema elegido se recuerda con <code>localStorage</code> y, la primera vez, respeta la preferencia del sistema.</p>
+
+        <section class="stage">
+            <h2>Interruptor de tema</h2>
+            <label class="switch">
+                <input type="checkbox" id="theme-toggle" role="switch">
+                <span class="track" aria-hidden="true"></span>
+                <span id="theme-label">Modo claro</span>
+            </label>
+            <p class="how">Toda la página usa variables como <code>--bg</code> y <code>--text</code> (semana 7), así que cambiar de tema es redefinir esas variables bajo <code>[data-theme="light"]</code>.</p>
+        </section>
+
+        <section class="stage">
+            <h2>Copiar al portapapeles</h2>
+            <div class="copy">
+                <label for="copy-text" class="sr-only">Texto para copiar</label>
+                <input id="copy-text" value="https://santiago-noe.github.io/Portafolio-/desarrollo-web/">
+                <button class="btn" type="button" id="copy-btn">Copiar enlace</button>
+            </div>
+            <p id="copied" role="status"></p>
+            <p class="how">Se usa la API moderna <code>navigator.clipboard.writeText()</code> en lugar de <code>document.execCommand('copy')</code>, que está obsoleto.</p>
+        </section>
+    </main>
+
+    <script>
+        const toggle = document.getElementById('theme-toggle');
+
+        function applyTheme(theme) {
+            document.documentElement.dataset.theme = theme;
+            toggle.checked = theme === 'light';
+            document.getElementById('theme-label').textContent = theme === 'light' ? 'Modo claro activado' : 'Modo oscuro activado';
+        }
+
+        toggle.addEventListener('change', () => {
+            const theme = toggle.checked ? 'light' : 'dark';
+            localStorage.setItem('dw-theme', theme);
+            applyTheme(theme);
+        });
+
+        applyTheme(document.documentElement.dataset.theme);
+
+        document.getElementById('copy-btn').addEventListener('click', async () => {
+            const status = document.getElementById('copied');
+            try {
+                await navigator.clipboard.writeText(document.getElementById('copy-text').value);
+                status.textContent = '✓ Copiado al portapapeles';
+            } catch {
+                document.getElementById('copy-text').select();
+                status.textContent = 'Tu navegador no permitió copiar: el texto quedó seleccionado, pulsa Ctrl + C.';
+            }
+        });
+    </script>
+</body>
+</html>

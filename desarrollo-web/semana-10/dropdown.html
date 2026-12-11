@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menús desplegables - Semana 10</title>
+    <link rel="stylesheet" href="../assets/demo.css">
+    <style>
+        .row { display: flex; gap: 2rem; flex-wrap: wrap; align-items: flex-start; }
+
+        .dropdown { position: relative; display: inline-block; }
+
+        .dropdown-menu {
+            position: absolute;
+            top: calc(100% + 6px);
+            left: 0;
+            min-width: 190px;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+            padding: 0.35rem;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-6px);
+            transition: all 0.2s;
+            z-index: 5;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 0.55rem 0.8rem;
+            border-radius: 6px;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .dropdown-menu a:hover, .dropdown-menu a:focus { background: rgba(34, 211, 238, 0.12); color: var(--accent); }
+
+        /* Versión 1: se abre al pasar el ratón (solo CSS) */
+        .hover:hover .dropdown-menu,
+        .hover:focus-within .dropdown-menu,
+        /* Versión 2: se abre al hacer clic (con JavaScript) */
+        .click.open .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .caret { display: inline-block; transition: transform 0.2s; }
+        .click.open .caret { transform: rotate(180deg); }
+    </style>
+</head>
+<body>
+    <div class="demo-bar">
+        <a href="./">← Semana 10 · Menús y navegación</a>
+        <span>Basado en W3Schools How To: Hover Dropdowns y Click Dropdowns</span>
+    </div>
+
+    <main class="demo">
+        <h1>Menús desplegables</h1>
+        <p class="intro">Dos formas de mostrar opciones ocultas: con <code>:hover</code> (solo CSS) y con un clic (JavaScript).</p>
+
+        <section class="stage">
+            <h2>Demo</h2>
+            <div class="row">
+                <div class="dropdown hover">
+                    <button class="btn" type="button">Pasar el ratón ▾</button>
+                    <div class="dropdown-menu">
+                        <a href="#">Perfil</a>
+                        <a href="#">Configuración</a>
+                        <a href="#">Cerrar sesión</a>
+                    </div>
+                </div>
+
+                <div class="dropdown click" id="click-dropdown">
+                    <button class="btn btn-outline" type="button" aria-expanded="false" aria-haspopup="true">Hacer clic <span class="caret">▾</span></button>
+                    <div class="dropdown-menu">
+                        <a href="#">HTML</a>
+                        <a href="#">CSS</a>
+                        <a href="#">JavaScript</a>
+                    </div>
+                </div>
+            </div>
+            <p class="how">El desplegable con clic se cierra al pulsar fuera de él o con Escape. El de <code>:hover</code> también funciona con teclado gracias a <code>:focus-within</code>.</p>
+        </section>
+    </main>
+
+    <script>
+        const dropdown = document.getElementById('click-dropdown');
+        const trigger = dropdown.querySelector('button');
+
+        function setOpen(open) {
+            dropdown.classList.toggle('open', open);
+            trigger.setAttribute('aria-expanded', open);
+        }
+
+        trigger.addEventListener('click', (event) => {
+            event.stopPropagation();
+            setOpen(!dropdown.classList.contains('open'));
+        });
+
+        document.addEventListener('click', (event) => {
+            if (!dropdown.contains(event.target)) setOpen(false);
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') setOpen(false);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Prepara una solicitud de libros con título, cantidad, contacto y preferencias de entrega.">
+  <meta name="author" content="Noe Santiago">
+  <title>Solicitar un pedido | Librería Entre Páginas</title>
+</head>
+<body>
+  <a href="#contenido">Ir al contenido principal</a>
+  <header id="inicio">
+    <p><a href="index.html">Librería Entre Páginas</a></p>
+    <p>Tu próxima lectura empieza aquí.</p>
+    <nav aria-label="Menú principal">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="table.html">Catálogo</a></li>
+        <li><a href="conceptos.html" aria-current="page">Pedidos</a></li>
+        <li><a href="form.html">Club de lectores</a></li>
+        <li><a href="video_basic.html">Video y audio</a></li>
+        <li><a href="video_adv.html">Video con subtítulos</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <hr>
+
+  <main id="contenido">
+    <h1>Prepara tu pedido</h1>
+    <p>Elige un título del catálogo y cuéntanos cómo te gustaría recibirlo.</p>
+    <section id="solicitud" aria-labelledby="titulo-solicitud">
+      <h2 id="titulo-solicitud">Solicitud de un libro</h2>
+      <p id="aviso-pedido">Prototipo: esta solicitud aún no se envía ni se guarda. Usa datos de ejemplo.
+        No se realiza ningún cobro.</p>
+      <p>Los campos indicados como obligatorios deben completarse.</p>
+      <!-- Marcador de posición. Conectar a un servidor en una etapa posterior. -->
+      <form action="/submit" method="post" aria-describedby="aviso-pedido">
+        <fieldset>
+          <legend>Datos de contacto</legend>
+          <p>
+            <label for="nombre">Nombre completo (obligatorio):</label><br>
+            <input type="text" id="nombre" name="nombre" autocomplete="name" required>
+          </p>
+          <p>
+            <label for="correo">Correo electrónico (obligatorio):</label><br>
+            <input type="email" id="correo" name="correo" autocomplete="email" required>
+          </p>
+          <p>
+            <label for="telefono">Teléfono de contacto (opcional):</label><br>
+            <input type="tel" id="telefono" name="telefono" autocomplete="tel">
+          </p>
+        </fieldset>
+        <fieldset>
+          <legend>Tu libro</legend>
+          <p>
+            <label for="libro">Título (obligatorio):</label><br>
+            <select id="libro" name="libro" required>
+              <option value="" selected disabled>Selecciona un libro</option>
+                <option value="c">The C Programming Language</option>
+                <option value="cpp">The C++ Programming Language</option>
+                <option value="audio">Build AI-Enhanced Audio Plugins</option>
+                <option value="web">Weaving the Web</option>
+            </select>
+          </p>
+          <p>
+            <label for="cantidad">Cantidad de ejemplares (obligatorio):</label><br>
+            <input type="number" id="cantidad" name="cantidad" min="1" max="20" step="1" value="1" required>
+          </p>
+          <p><a href="table.html">Volver a consultar precios</a></p>
+        </fieldset>
+        <fieldset>
+          <legend>Preferencias de entrega</legend>
+          <p>Selecciona una modalidad (obligatorio):</p>
+          <p>
+            <input type="radio" id="recojo" name="entrega" value="recojo" required>
+            <label for="recojo">Recojo coordinado</label><br>
+            <input type="radio" id="envio" name="entrega" value="envio">
+            <label for="envio">Envío por coordinar</label>
+          </p>
+          <p>
+            <label for="fecha">Fecha preferida (opcional):</label><br>
+            <input type="date" id="fecha" name="fecha" aria-describedby="nota-fecha">
+          </p>
+          <p id="nota-fecha">La fecha y el costo de entrega estarán sujetos a confirmación.</p>
+          <p>
+            <label for="comentarios">Indicaciones o títulos adicionales:</label><br>
+            <textarea id="comentarios" name="comentarios" rows="4" cols="40"></textarea>
+          </p>
+        </fieldset>
+        <p>
+          <input type="checkbox" id="confirmacion" name="confirmacion" value="aceptada" required>
+          <label for="confirmacion">Entiendo que esto es una solicitud de disponibilidad, no una compra confirmada (obligatorio).</label>
+        </p>
+        <p>
+          <button type="submit">Enviar solicitud de pedido</button>
+          <button type="reset">Restablecer solicitud</button>
+        </p>
+      </form>
+      <p>El envío apunta a un destino de ejemplo que todavía no está habilitado.</p>
+    </section>
+    <section aria-labelledby="titulo-dudas">
+      <h2 id="titulo-dudas">Antes de solicitar</h2>
+      <details>
+        <summary>¿Puedo pagar desde esta página?</summary>
+        <p>Los pagos se incorporarán después de implementar la gestión de pedidos. Esta página no solicita datos de pago.</p>
+      </details>
+      <details>
+        <summary>¿Puedo pedir varios títulos?</summary>
+        <p>Puedes indicar títulos adicionales en los comentarios. Más adelante incorporaremos un carrito con cantidades y totales.</p>
+      </details>
+    </section>
+  </main>
+
+  <hr>
+
+  <footer>
+    <p>&copy; 2026 Librería Entre Páginas. Proyecto de Noe Santiago.</p>
+    <p>Prototipo de librería: catálogo y precios de ejemplo. Los formularios aún no procesan solicitudes.</p>
+    <p><a href="table.html">Explorar catálogo</a> · <a href="contacto.html">Contacto</a> · <a href="#inicio">Volver arriba</a></p>
+  </footer>
+<a href="../index.html" class="dw-back" style="position:fixed;right:16px;bottom:16px;z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#060a12;color:#22d3ee;border:1px solid rgba(34,211,238,.45);font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.35)">← Semana 5 · Portafolio</a>
+</body>
+</html>

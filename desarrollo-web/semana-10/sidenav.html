@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú lateral - Semana 10</title>
+    <link rel="stylesheet" href="../assets/demo.css">
+    <style>
+        .sidenav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 270px;
+            max-width: 85vw;
+            background: #060a12;
+            border-right: 1px solid var(--border);
+            padding: 4rem 0 1rem;
+            transform: translateX(-100%);
+            transition: transform 0.35s ease;
+            z-index: 10;
+        }
+
+        .sidenav.open { transform: translateX(0); }
+
+        .sidenav a {
+            display: block;
+            padding: 0.75rem 1.6rem;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 1.05rem;
+            transition: color 0.2s, background 0.2s;
+        }
+
+        .sidenav a:hover { color: var(--text); background: rgba(255, 255, 255, 0.05); }
+
+        .sidenav .close {
+            position: absolute;
+            top: 0.8rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 2rem;
+            line-height: 1;
+        }
+
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.35s;
+            z-index: 5;
+        }
+
+        .overlay.open { opacity: 1; visibility: visible; }
+    </style>
+</head>
+<body>
+    <div class="demo-bar">
+        <a href="./">← Semana 10 · Menús y navegación</a>
+        <span>Basado en W3Schools How To: Side Navigation</span>
+    </div>
+
+    <nav class="sidenav" id="sidenav" aria-label="Menú lateral" aria-hidden="true" inert>
+        <button class="close" type="button" aria-label="Cerrar menú">&times;</button>
+        <a href="#">Inicio</a>
+        <a href="#">Servicios</a>
+        <a href="#">Clientes</a>
+        <a href="#">Contacto</a>
+    </nav>
+    <div class="overlay" id="overlay"></div>
+
+    <main class="demo">
+        <h1>Menú lateral deslizante</h1>
+        <p class="intro">Panel que entra desde la izquierda. Se cierra con la ×, con la tecla Escape o haciendo clic fuera del menú.</p>
+
+        <section class="stage">
+            <h2>Demo</h2>
+            <button class="btn" type="button" id="open-nav" aria-controls="sidenav" aria-expanded="false">☰ Abrir menú</button>
+            <p class="how">El ejemplo de W3Schools cambia el <code>width</code> del panel. Aquí se anima <code>transform</code>, que es más fluido, y se añade un fondo oscuro, cierre con Escape y el atributo <code>inert</code> para que el teclado no entre al menú cuando está cerrado.</p>
+        </section>
+    </main>
+
+    <script>
+        const sidenav = document.getElementById('sidenav');
+        const overlay = document.getElementById('overlay');
+        const openButton = document.getElementById('open-nav');
+
+        function setNav(open) {
+            sidenav.classList.toggle('open', open);
+            overlay.classList.toggle('open', open);
+            sidenav.toggleAttribute('inert', !open);
+            sidenav.setAttribute('aria-hidden', !open);
+            openButton.setAttribute('aria-expanded', open);
+            (open ? sidenav.querySelector('a') : openButton).focus();
+        }
+
+        openButton.addEventListener('click', () => setNav(true));
+        sidenav.querySelector('.close').addEventListener('click', () => setNav(false));
+        overlay.addEventListener('click', () => setNav(false));
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && sidenav.classList.contains('open')) setNav(false);
+        });
+    </script>
+</body>
+</html>

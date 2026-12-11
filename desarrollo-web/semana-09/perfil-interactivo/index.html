@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<!-- Página personal: index.html (estructura). Estilos en style.css y lógica en script.js -->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Página personal de Noe Yupanqui Santiago, estudiante de Ingeniería de Sistemas">
+  <meta name="author" content="Noe Yupanqui Santiago">
+  <title>Noe Yupanqui Santiago - Página personal</title>
+
+  <!-- Enlace al archivo de estilos CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ENCABEZADO Y MENÚ -->
+  <!-- Botón de modo oscuro (JS) -->
+  <button id="btn-tema" type="button" aria-label="Cambiar modo claro u oscuro">🌙</button>
+
+  <header id="inicio">
+    <p id="saludo">¡Hola!</p>
+    <h1>Noe Yupanqui Santiago</h1>
+    <p><strong><span id="escribiendo"></span></strong></p>
+    <p>Universidad Nacional de San Cristóbal de Huamanga (UNSCH)</p>
+
+    <nav>
+      <a href="#sobre-mi">Sobre mí</a> |
+      <a href="#formacion">Formación</a> |
+      <a href="#habilidades">Habilidades</a> |
+      <a href="#proyectos">Proyectos</a> |
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- SOBRE MÍ -->
+    <section id="sobre-mi">
+      <h2>Sobre mí</h2>
+      <figure>
+        <img src="../../../img/foto.jpeg" alt="Foto de Noe Yupanqui Santiago" width="200" height="200" style="object-fit:cover">
+        <figcaption>Noe Yupanqui Santiago</figcaption>
+      </figure>
+      <p>
+        Hola, soy <strong>Noe</strong>, estudiante de <em>Ingeniería de Sistemas</em> en la UNSCH, en Ayacucho, Perú.
+        Desarrollo plataformas educativas con Next.js y Go, hablo quechua y español,
+        y me interesa contribuir a la transformación digital de los servicios públicos.
+      </p>
+      <blockquote>
+        "La tecnología es mejor cuando une a las personas."
+      </blockquote>
+    </section>
+
+    <!-- FORMACIÓN -->
+    <section id="formacion">
+      <h2>Formación académica</h2>
+      <article>
+        <h3>Ingeniería de Sistemas</h3>
+        <p>Universidad Nacional de San Cristóbal de Huamanga (UNSCH)</p>
+        <p>Cursos que estoy llevando o he llevado:</p>
+        <ul>
+          <li>Desarrollo Web</li>
+          <li>Arquitectura de Software</li>
+          <li>Ingeniería de Software</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- HABILIDADES -->
+    <section id="habilidades">
+      <h2>Habilidades</h2>
+      <table>
+        <caption>Tecnologías que conozco</caption>
+        <thead>
+          <tr>
+            <th>Área</th>
+            <th>Tecnologías</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Lenguajes de programación</td>
+            <td>JavaScript, Go, Java, Python</td>
+          </tr>
+          <tr>
+            <td>Desarrollo web</td>
+            <td>HTML, CSS, React, Next.js</td>
+          </tr>
+          <tr>
+            <td>Backend</td>
+            <td>Go, Spring Boot</td>
+          </tr>
+          <tr>
+            <td>Base de datos</td>
+            <td>MySQL, SQL Server</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Habilidades blandas</h3>
+      <ol>
+        <li>Trabajo en equipo</li>
+        <li>Responsabilidad</li>
+        <li>Ganas de aprender cosas nuevas</li>
+      </ol>
+    </section>
+
+    <!-- PROYECTOS -->
+    <section id="proyectos">
+      <h2>Proyectos</h2>
+
+      <article>
+        <h3>Aula virtual del Círculo de Abogados</h3>
+        <p>Clases grabadas, materiales y certificados. Next.js y Go. <a href="https://circulo.devpe.tech" target="_blank" rel="noopener">circulo.devpe.tech</a></p>
+      </article>
+
+      <article>
+        <h3>CEBA Joseph Lister</h3>
+        <p>Portal de educación básica alternativa, desarrollado con Listercore. <a href="https://joseph.listercore.es" target="_blank" rel="noopener">joseph.listercore.es</a></p>
+      </article>
+
+      <article>
+        <h3>ListerMedic Academy</h3>
+        <p>Academia médica virtual con aula, banco de preguntas y simulacros. <a href="https://listermedic.pe" target="_blank" rel="noopener">listermedic.pe</a></p>
+      </article>
+
+      <article>
+        <h3>Qatu</h3>
+        <p>Marketplace de herramientas y oficios en Ayacucho con búsqueda asistida por IA. <a href="https://qatu.devpe.tech" target="_blank" rel="noopener">qatu.devpe.tech</a></p>
+      </article>
+
+      <details>
+        <summary>Ver qué aprendí en estos proyectos</summary>
+        <p>Aprendí a analizar requisitos, diseñar bases de datos, programar el backend y el frontend, y trabajar en equipo.</p>
+      </details>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto">
+      <h2>Contacto</h2>
+      <address>
+        Ayacucho, Perú<br>
+        Correo: <a href="mailto:noe.yupanqui.27@unsch.edu.pe">noe.yupanqui.27@unsch.edu.pe</a><br>
+        GitHub: <a href="https://github.com/santiago-noe" target="_blank" rel="noopener">github.com/santiago-noe</a>
+      </address>
+
+      <h3>Envíame un mensaje</h3>
+      <form id="form-contacto" action="#" method="post" novalidate>
+        <fieldset>
+          <legend>Formulario de contacto</legend>
+
+          <label for="nombre">Nombre:</label><br>
+          <input type="text" id="nombre" name="nombre" placeholder="Escribe tu nombre" required><br><br>
+
+          <label for="correo">Correo electrónico:</label><br>
+          <input type="email" id="correo" name="correo" placeholder="Escribe tu correo" required><br><br>
+
+          <label for="motivo">Motivo:</label><br>
+          <select id="motivo" name="motivo">
+            <option value="proyecto">Proyecto</option>
+            <option value="practicas">Prácticas</option>
+            <option value="otro">Otro</option>
+          </select><br><br>
+
+          <label for="mensaje">Mensaje:</label><br>
+          <textarea id="mensaje" name="mensaje" rows="4" cols="40" maxlength="300" placeholder="Escribe tu mensaje"></textarea><br>
+          <span id="contador">0 / 300 caracteres</span><br><br>
+
+          <button type="submit">Enviar</button>
+          <button type="reset">Borrar</button>
+        </fieldset>
+      </form>
+      <!-- Aquí JS muestra si el formulario se envió bien o tiene errores -->
+      <p id="mensaje-form" class="mensaje-form" role="status"></p>
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer>
+    <p>&copy; <span id="anio">2026</span> Noe Yupanqui Santiago - Página hecha con HTML, CSS y JavaScript</p>
+    <p><a href="#inicio">Volver arriba</a></p>
+  </footer>
+
+  <!-- Botón para volver arriba (aparece al bajar) -->
+  <button id="btn-arriba" type="button" aria-label="Volver arriba">↑</button>
+
+  <!-- Enlace al archivo de JavaScript -->
+  <script src="script.js"></script>
+<a href="../index.html" class="dw-back" style="position:fixed;right:16px;bottom:16px;z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#060a12;color:#22d3ee;border:1px solid rgba(34,211,238,.45);font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.35)">← Semana 9 · Portafolio</a>
+</body>
+</html>

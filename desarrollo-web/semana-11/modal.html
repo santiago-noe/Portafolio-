@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ventana modal - Semana 11</title>
+    <link rel="stylesheet" href="../assets/demo.css">
+    <style>
+        dialog {
+            margin: auto;
+            width: min(92vw, 460px);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: var(--surface);
+            color: var(--text);
+            padding: 0;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        dialog[open] { animation: pop 0.25s ease-out; }
+        dialog::backdrop { background: rgba(2, 6, 23, 0.7); backdrop-filter: blur(3px); }
+
+        .modal-header { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.2rem; border-bottom: 1px solid var(--border); }
+        .modal-header button { background: none; border: none; color: var(--muted); font-size: 1.5rem; line-height: 1; }
+        .modal-body { padding: 1.2rem; color: var(--muted); }
+        .modal-footer { display: flex; justify-content: flex-end; gap: 0.6rem; padding: 1rem 1.2rem; border-top: 1px solid var(--border); }
+
+        .btn-danger { background: var(--danger); color: #1f0707; }
+        .btn-danger:hover { background: #fca5a5; }
+
+        .row { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+        #result { margin-top: 1rem; color: var(--muted); }
+
+        @keyframes pop { from { opacity: 0; transform: translateY(-14px) scale(0.97); } }
+    </style>
+</head>
+<body>
+    <div class="demo-bar">
+        <a href="./">← Semana 11 · Imágenes y componentes</a>
+        <span>Basado en W3Schools How To: Modal Boxes y Delete Modal</span>
+    </div>
+
+    <main class="demo">
+        <h1>Ventana modal</h1>
+        <p class="intro">Una ventana informativa y otra de confirmación que devuelve la decisión de la persona.</p>
+
+        <section class="stage">
+            <h2>Demo</h2>
+            <div class="row">
+                <button class="btn" type="button" data-open="info-modal">Ver información</button>
+                <button class="btn btn-danger" type="button" data-open="delete-modal">Eliminar archivo</button>
+            </div>
+            <p id="result" aria-live="polite"></p>
+            <p class="how">El formulario con <code>method="dialog"</code> cierra la ventana y guarda en <code>returnValue</code> el botón pulsado, sin variables globales.</p>
+        </section>
+    </main>
+
+    <dialog id="info-modal" aria-labelledby="info-title">
+        <div class="modal-header">
+            <h3 id="info-title">Acerca de esta demo</h3>
+            <form method="dialog"><button aria-label="Cerrar">&times;</button></form>
+        </div>
+        <div class="modal-body">
+            <p>Las ventanas modales interrumpen la tarea actual, así que conviene usarlas solo para información importante o para confirmar acciones que no se pueden deshacer.</p>
+        </div>
+        <form method="dialog" class="modal-footer"><button class="btn">Entendido</button></form>
+    </dialog>
+
+    <dialog id="delete-modal" aria-labelledby="delete-title">
+        <div class="modal-header">
+            <h3 id="delete-title">¿Eliminar «informe-final.pdf»?</h3>
+        </div>
+        <div class="modal-body"><p>Esta acción no se puede deshacer.</p></div>
+        <form method="dialog" class="modal-footer">
+            <button class="btn btn-outline" value="cancel" autofocus>Cancelar</button>
+            <button class="btn btn-danger" value="delete">Eliminar</button>
+        </form>
+    </dialog>
+
+    <script>
+        document.querySelectorAll('[data-open]').forEach((button) => {
+            button.addEventListener('click', () => document.getElementById(button.dataset.open).showModal());
+        });
+
+        // Clic fuera del contenido: cierra
+        document.querySelectorAll('dialog').forEach((dialog) => {
+            dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close('cancel'); });
+        });
+
+        const deleteModal = document.getElementById('delete-modal');
+        deleteModal.addEventListener('close', () => {
+            document.getElementById('result').textContent = deleteModal.returnValue === 'delete'
+                ? 'Archivo eliminado (simulado).'
+                : 'Operación cancelada.';
+        });
+    </script>
+</body>
+</html>

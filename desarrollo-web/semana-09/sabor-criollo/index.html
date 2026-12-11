@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Descubre los sabores de la cocina peruana en Sabor Criollo.">
+  <title>Sabor Criollo | Restaurante Peruano</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <nav class="navbar container">
+      <a href="#inicio" class="logo">Sabor<span>Criollo.</span></a>
+
+      <button class="menu-toggle" id="menu-toggle"
+        aria-label="Abrir menú" aria-expanded="false">☰</button>
+
+      <div class="nav-links" id="nav-links">
+        <a href="#inicio">Inicio</a>
+        <a href="#menu">Nuestra carta</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#contacto">Contacto</a>
+        <button class="cart-button" id="cart-button">
+          🛒 Carritos (<span id="cart-count">0</span>)
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-content container">
+        <p class="eyebrow">EL AUTÉNTICO SABOR DEL PERÚ</p>
+        <h1>Tradición peruana<br>en <span>cada bocado.</span></h1>
+        <p>
+          Ingredientes frescos, recetas tradicionales y mucho cariño
+          en cada plato que llega a tu mesa.
+        </p>
+        <a href="#menu" class="btn">Descubrir la carta →</a>
+        <div class="hero-details">
+          <span>★ 4.9 / 5</span>
+          <span>• Cocina peruana</span>
+          <span>• Ingredientes frescos</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="menu">
+      <div class="section-heading">
+        <p class="eyebrow">NUESTROS FAVORITOS</p>
+        <h2>Una carta para enamorarte</h2>
+        <p>Descubre algunos de nuestros platos más queridos.</p>
+      </div>
+
+      <div class="menu-grid">
+        <article class="food-card">
+          <img
+            src="https://images.unsplash.com/photo-1535399831218-d5bd36d1a6b3?auto=format&fit=crop&w=700&q=80"
+            alt="Plato de ceviche"
+            loading="lazy">
+          <div class="food-info">
+            <span class="category">ENTRADA</span>
+            <h3>Ceviche clásico</h3>
+            <p>Pescado fresco, limón, cebolla y ají.</p>
+            <div class="food-bottom">
+              <strong>S/ 28.00</strong>
+              <button class="add-button" data-name="Ceviche clásico"
+                data-price="28">Agregar +</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="food-card">
+          <img
+            src="https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=700&q=80"
+            alt="Plato de arroz salteado"
+            loading="lazy">
+          <div class="food-info">
+            <span class="category">PLATO DE FONDO</span>
+            <h3>Arroz chaufa</h3>
+            <p>Arroz salteado, verduras, huevo y sillao.</p>
+            <div class="food-bottom">
+              <strong>S/ 22.00</strong>
+              <button class="add-button" data-name="Arroz chaufa"
+                data-price="22">Agregar +</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="food-card">
+          <img
+            src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=80"
+            alt="Plato de carne preparada"
+            loading="lazy">
+          <div class="food-info">
+            <span class="category">ESPECIALIDAD</span>
+            <h3>Lomo saltado</h3>
+            <p>Carne, cebolla, tomate, papas y arroz.</p>
+            <div class="food-bottom">
+              <strong>S/ 32.00</strong>
+              <button class="add-button" data-name="Lomo saltado"
+                data-price="32">Agregar +</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="about-section" id="nosotros">
+      <div class="container about-content">
+        <div>
+          <p class="eyebrow">NUESTRA HISTORIA</p>
+          <h2>El Perú se disfruta<br>alrededor de una mesa.</h2>
+        </div>
+        <p>
+          En Sabor Criollo celebramos la riqueza de nuestra gastronomía.
+          Queremos compartir contigo platos llenos de historia,
+          ingredientes seleccionados y ese sabor que nos hace sentir en casa.
+        </p>
+      </div>
+    </section>
+
+    <section class="section container" id="contacto">
+      <div class="section-heading">
+        <p class="eyebrow">ESTAMOS PARA TI</p>
+        <h2>Reserva o consúltanos</h2>
+        <p>Déjanos tus datos y tu consulta.</p>
+      </div>
+
+      <form id="contact-form" class="contact-form">
+        <label for="customer-name">Tu nombre</label>
+        <input id="customer-name" name="name"
+          placeholder="Escribe tu nombre" required>
+
+        <label for="customer-email">Tu correo</label>
+        <input id="customer-email" name="email" type="email"
+          placeholder="tucorreo@ejemplo.com" required>
+
+        <label for="customer-message">Tu mensaje</label>
+        <textarea id="customer-message" name="message" rows="4"
+          placeholder="Quisiera reservar una mesa..." required></textarea>
+
+        <button class="btn" type="submit">Enviar consulta</button>
+        <p id="form-feedback" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <div class="cart-panel" id="cart-panel" hidden>
+    <div class="cart-heading">
+      <h2>Tu pedido</h2>
+      <button id="close-cart" aria-label="Cerrar carrito">✕</button>
+    </div>
+    <ul id="cart-items"></ul>
+    <p class="cart-total">Total: <strong id="cart-total">S/ 0.00</strong></p>
+    <button class="btn" id="checkout-button">Preparar pedido</button>
+    <p id="cart-feedback" role="status"></p>
+  </div>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Sabor Criollo. Hecho con sabor peruano 🇵🇪</p>
+  </footer>
+<a href="../index.html" class="dw-back" style="position:fixed;right:16px;bottom:16px;z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#060a12;color:#22d3ee;border:1px solid rgba(34,211,238,.45);font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.35)">← Semana 9 · Portafolio</a>
+</body>
+</html>

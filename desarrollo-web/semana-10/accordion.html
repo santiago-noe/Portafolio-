@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acordeón - Semana 10</title>
+    <link rel="stylesheet" href="../assets/demo.css">
+    <style>
+        .accordion { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+
+        .accordion-item + .accordion-item { border-top: 1px solid var(--border); }
+
+        .accordion-trigger {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.2rem;
+            background: var(--surface-2);
+            border: none;
+            color: var(--text);
+            font-weight: 600;
+            text-align: left;
+            transition: background 0.2s;
+        }
+
+        .accordion-trigger:hover { background: #1d2b4a; }
+
+        .accordion-trigger .sign { font-size: 1.3rem; color: var(--accent); transition: transform 0.25s; }
+        .accordion-trigger[aria-expanded="true"] .sign { transform: rotate(45deg); }
+
+        /* La altura se anima con grid-template-rows, sin calcular píxeles en JavaScript */
+        .accordion-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.3s ease; }
+        .accordion-panel.open { grid-template-rows: 1fr; }
+        .accordion-panel > div { overflow: hidden; }
+        .accordion-panel p { padding: 1rem 1.2rem; color: var(--muted); }
+
+        .option { margin-bottom: 1rem; color: var(--muted); font-size: 0.92rem; }
+    </style>
+</head>
+<body>
+    <div class="demo-bar">
+        <a href="./">← Semana 10 · Menús y navegación</a>
+        <span>Basado en W3Schools How To: Accordion</span>
+    </div>
+
+    <main class="demo">
+        <h1>Acordeón</h1>
+        <p class="intro">Preguntas frecuentes que se expanden y contraen con una animación suave.</p>
+
+        <section class="stage">
+            <h2>Demo</h2>
+            <label class="option"><input type="checkbox" id="single"> Mantener solo una pregunta abierta</label>
+            <div class="accordion" id="accordion">
+                <div class="accordion-item">
+                    <button class="accordion-trigger" type="button" aria-expanded="false">¿Qué es HTML? <span class="sign" aria-hidden="true">+</span></button>
+                    <div class="accordion-panel"><div><p>El lenguaje de marcado que define la estructura y el contenido de una página web.</p></div></div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-trigger" type="button" aria-expanded="false">¿Para qué sirve CSS? <span class="sign" aria-hidden="true">+</span></button>
+                    <div class="accordion-panel"><div><p>Para dar estilo: colores, tipografía, espaciado, diseño adaptable y animaciones.</p></div></div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-trigger" type="button" aria-expanded="false">¿Y JavaScript? <span class="sign" aria-hidden="true">+</span></button>
+                    <div class="accordion-panel"><div><p>Añade comportamiento: responde a clics, valida formularios y modifica la página en tiempo real.</p></div></div>
+                </div>
+            </div>
+            <p class="how">W3Schools calcula <code>maxHeight</code> con <code>scrollHeight</code>. Aquí la animación se hace solo con CSS usando <code>grid-template-rows: 0fr → 1fr</code>.</p>
+        </section>
+    </main>
+
+    <script>
+        const triggers = document.querySelectorAll('.accordion-trigger');
+
+        function setItem(trigger, open) {
+            trigger.setAttribute('aria-expanded', open);
+            trigger.nextElementSibling.classList.toggle('open', open);
+        }
+
+        triggers.forEach((trigger) => {
+            trigger.addEventListener('click', () => {
+                const open = trigger.getAttribute('aria-expanded') !== 'true';
+                if (open && document.getElementById('single').checked) {
+                    triggers.forEach((other) => setItem(other, false));
+                }
+                setItem(trigger, open);
+            });
+        });
+    </script>
+</body>
+</html>

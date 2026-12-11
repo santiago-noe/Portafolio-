@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barras de progreso - Semana 11</title>
+    <link rel="stylesheet" href="../assets/demo.css">
+    <style>
+        .skill { margin-bottom: 1rem; }
+        .skill-label { display: flex; justify-content: space-between; font-size: 0.92rem; margin-bottom: 0.35rem; }
+
+        .bar { height: 12px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+
+        .bar span {
+            display: block;
+            height: 100%;
+            width: 0;
+            border-radius: inherit;
+            background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+            transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .upload { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+        .upload .bar { flex: 1; min-width: 200px; height: 22px; }
+        .upload .bar span { transition: width 0.1s linear; display: flex; align-items: center; justify-content: flex-end; padding-right: 0.5rem; font-size: 0.75rem; font-weight: 700; color: #04131a; }
+
+        .scroll-indicator { position: fixed; top: 0; left: 0; height: 4px; width: 0; background: var(--accent); z-index: 10; }
+        .spacer { height: 60vh; display: grid; place-items: center; color: var(--muted); }
+    </style>
+</head>
+<body>
+    <div class="scroll-indicator" id="scroll-indicator" aria-hidden="true"></div>
+    <div class="demo-bar">
+        <a href="./">← Semana 11 · Imágenes y componentes</a>
+        <span>Basado en W3Schools How To: Progress Bars, Skill Bar y Scroll Indicator</span>
+    </div>
+
+    <main class="demo">
+        <h1>Barras de progreso</h1>
+        <p class="intro">Tres usos: barras de habilidades que se animan al aparecer, una carga simulada y un indicador de lectura en la parte superior.</p>
+
+        <section class="stage">
+            <h2>1. Barras de habilidades</h2>
+            <div id="skills">
+                <div class="skill"><div class="skill-label"><span>HTML</span><span>90 %</span></div><div class="bar" role="progressbar" aria-label="HTML" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"><span data-value="90"></span></div></div>
+                <div class="skill"><div class="skill-label"><span>CSS</span><span>85 %</span></div><div class="bar" role="progressbar" aria-label="CSS" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"><span data-value="85"></span></div></div>
+                <div class="skill"><div class="skill-label"><span>JavaScript</span><span>75 %</span></div><div class="bar" role="progressbar" aria-label="JavaScript" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"><span data-value="75"></span></div></div>
+            </div>
+            <p class="how">Un <code>IntersectionObserver</code> lanza la animación cuando las barras entran en pantalla.</p>
+        </section>
+
+        <section class="stage">
+            <h2>2. Carga simulada</h2>
+            <div class="upload">
+                <button class="btn" type="button" id="start">Iniciar carga</button>
+                <div class="bar" role="progressbar" aria-label="Carga" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="upload-bar"><span id="upload-fill"></span></div>
+            </div>
+        </section>
+
+        <div class="spacer">↓ Baja para ver el indicador de lectura en la parte superior ↓</div>
+
+        <section class="stage">
+            <h2>3. Indicador de lectura</h2>
+            <p class="how">La barra cian de arriba muestra cuánto de la página has recorrido: <code>scrollY / (scrollHeight - innerHeight)</code>.</p>
+        </section>
+        <div class="spacer">Fin de la página</div>
+    </main>
+
+    <script>
+        // 1. Animar las barras al hacerse visibles
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                entry.target.querySelectorAll('[data-value]').forEach((fill) => { fill.style.width = fill.dataset.value + '%'; });
+                observer.unobserve(entry.target);
+            });
+        }, { threshold: 0.4 });
+        observer.observe(document.getElementById('skills'));
+
+        // 2. Carga simulada
+        let uploading = false;
+        document.getElementById('start').addEventListener('click', () => {
+            if (uploading) return;
+            uploading = true;
+            let value = 0;
+            const bar = document.getElementById('upload-bar');
+            const fill = document.getElementById('upload-fill');
+            const id = setInterval(() => {
+                value = Math.min(100, value + Math.ceil(Math.random() * 4));
+                fill.style.width = value + '%';
+                fill.textContent = value + '%';
+                bar.setAttribute('aria-valuenow', value);
+                if (value === 100) { clearInterval(id); uploading = false; }
+            }, 60);
+        });
+
+        // 3. Indicador de lectura
+        const indicator = document.getElementById('scroll-indicator');
+        window.addEventListener('scroll', () => {
+            const max = document.documentElement.scrollHeight - window.innerHeight;
+            indicator.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+        }, { passive: true });
+    </script>
+</body>
+</html>
